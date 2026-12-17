@@ -92,12 +92,54 @@ class ProductVideoGallery {
 	}
 
 	/**
-	 * Enqueue frontend assets.
+	 * Whether a product has at least one TryAura gallery video.
+	 *
+	 * @since PLUGIN_SINCE
+	 *
+	 * @param int $product_id Product ID.
+	 *
+	 * @return bool
+	 */
+	public function has_video( int $product_id ): bool {
+		$video_data = get_post_meta( $product_id, AdminProductVideo::VIDEO_META_KEY, true );
+
+		if ( empty( $video_data ) || ! is_array( $video_data ) ) {
+			return false;
+		}
+
+		foreach ( $video_data as $video ) {
+			if ( is_array( $video ) && ! empty( $video['url'] ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Enqueue frontend assets on product pages that have a TryAura video.
 	 *
 	 * @since 1.0.0
 	 */
 	public function enqueue_assets(): void {
-		if ( ! is_product() ) {
+		if ( ! function_exists( 'is_product' ) || ! is_product() ) {
+			return;
+		}
+
+		$product_id = (int) get_queried_object_id();
+		if ( ! $product_id ) {
+			return;
+		}
+
+		/**
+		 * Filters whether the product video gallery script and style load on this product page.
+		 *
+		 * @since PLUGIN_SINCE
+		 *
+		 * @param bool $should_enqueue Whether the product has a TryAura video.
+		 * @param int  $product_id     Product ID.
+		 */
+		if ( ! apply_filters( 'tryaura_product_video_should_enqueue', $this->has_video( $product_id ), $product_id ) ) {
 			return;
 		}
 
@@ -120,13 +162,7 @@ class ProductVideoGallery {
 
 		wp_enqueue_script( 'tryaura-product-video-frontend', plugins_url( $script_path, TRYAURA_FILE ), $deps, $version, true );
 
-		global $post;
-
-		if ( ! $post ) {
-			return;
-		}
-
-		$video_data = get_post_meta( $post->ID, AdminProductVideo::VIDEO_META_KEY, true );
+		$video_data = get_post_meta( $product_id, AdminProductVideo::VIDEO_META_KEY, true );
 
 		wp_localize_script(
 			'tryaura-product-video-frontend',

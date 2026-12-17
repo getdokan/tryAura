@@ -2,6 +2,8 @@
 
 namespace Dokan\TryAura\WooCommerce;
 
+use Dokan\TryAura\TryAura;
+
 if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
@@ -38,6 +40,12 @@ class WooCommerce {
 
 		// Action Scheduler handler for bulk update.
 		add_action( 'tryaura_bulk_update_products_try_on', array( $this, 'bulk_update_products_try_on' ), 10, 2 );
+
+		// Store-wide Try on switch: new products and the background run.
+		$container = TryAura::container();
+		if ( $container->has( 'product_try_on' ) ) {
+			$container->get( 'product_try_on' );
+		}
 	}
 
 	/**
@@ -73,13 +81,7 @@ class WooCommerce {
 			return;
 		}
 
-		$enabled = get_post_meta( $product_id, self::TRY_ON_META_KEY, true );
-		// Default to disabled if not set.
-		if ( empty( $enabled ) ) {
-			$enabled = 'no';
-		}
-
-		$checked = 'yes' === $enabled;
+		$checked = ProductTryOn::is_enabled( $product_id );
 
 		$switch_template = TRYAURA_DIR . '/templates/products/tryon-switch.php';
 		if ( file_exists( $switch_template ) ) {
@@ -153,13 +155,16 @@ class WooCommerce {
 			wp_send_json_error( array( 'message' => __( 'Invalid product ID.', 'tryaura' ) ) );
 		}
 
-		update_post_meta( $product_id, self::TRY_ON_META_KEY, $enabled );
+		// Switched by hand: store-wide changes leave this product alone from now on.
+		ProductTryOn::set_by_hand( $product_id, 'yes' === $enabled );
 
 		wp_send_json_success( array( 'enabled' => $enabled ) );
 	}
 
 	/**
 	 * Bulk update products try-on visibility.
+	 *
+	 * Handles jobs queued before PLUGIN_SINCE. Products switched by hand are left alone.
 	 *
 	 * @param array  $product_ids Array of product IDs.
 	 * @param string $enabled 'yes' or 'no'.
@@ -170,7 +175,7 @@ class WooCommerce {
 		}
 
 		foreach ( $product_ids as $product_id ) {
-			update_post_meta( $product_id, self::TRY_ON_META_KEY, $enabled );
+			ProductTryOn::apply_store_wide( (int) $product_id, 'yes' === $enabled );
 		}
 	}
 

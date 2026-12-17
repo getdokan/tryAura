@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use Dokan\TryAura\DependencyManagement\BaseServiceProvider;
 use Dokan\TryAura\TryAura;
 use Dokan\TryAura\WooCommerce\Frontend\TryOn;
+use Dokan\TryAura\WooCommerce\ProductTryOn;
 use Dokan\TryAura\WooCommerce\WooCommerce;
 use Dokan\TryAura\WooCommerce\Admin\ProductGalleryVideo as AdminProductVideo;
 use Dokan\TryAura\WooCommerce\Frontend\ProductVideoGallery as FrontendProductVideo;
@@ -32,6 +33,7 @@ class WooCommerceServiceProvider extends BaseServiceProvider {
 		'admin_product_video' => AdminProductVideo::class,
 		'frontend_product_video' => FrontendProductVideo::class,
 		'try_on'                => TryOn::class,
+		'product_try_on'         => ProductTryOn::class,
 	];
 
 	/**

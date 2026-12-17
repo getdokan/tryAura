@@ -153,16 +153,23 @@ class SettingsController {
 	}
 
 	/**
-	 * Bulk enable/disable try-on for all products.
+	 * Save the store-wide Try on switch and apply it to every product.
+	 *
+	 * Switching on gives every product Try on, except products switched off by hand, and
+	 * new products get it too. Switching off only turns Try on off for products that had it
+	 * from the switch. Small stores finish in this request; larger ones finish in batches
+	 * in the background.
 	 *
 	 * @since 1.0.0
+	 * @since PLUGIN_SINCE Saves the switch, keeps products switched by hand, covers products of
+	 *                     every status, and runs in batches that queue each other.
 	 *
 	 * @param WP_REST_Request $request Request object.
 	 *
 	 * @return WP_REST_Response
 	 */
 	public function bulk_try_on( WP_REST_Request $request ): WP_REST_Response {
-		if ( ! class_exists( 'WooCommerce' )) {
+		if ( ! class_exists( 'WooCommerce' ) || ! function_exists( 'WC' ) ) {
 			return new WP_REST_Response(
 				array(
 					'message' => __( 'WooCommerce is not active.', 'tryaura' ),
@@ -171,51 +178,67 @@ class SettingsController {
 			);
 		}
 
-		$enabled = $request->get_param( 'enabled' ) ? 'yes' : 'no';
+		$enabled = rest_sanitize_boolean( $request->get_param( 'enabled' ) );
 
-		$products = wc_get_products(
-			array(
-				'limit'  => -1,
-				'return' => 'ids',
-				'status' => 'publish',
-			)
-		);
+		\Dokan\TryAura\WooCommerce\ProductTryOn::set_store_wide_enabled( $enabled );
 
-		$total_products = count( $products );
-
-		if ( 0 === $total_products ) {
-			return new WP_REST_Response(
-				array(
-					'message' => __( 'No products found to update.', 'tryaura' ),
-				),
-				200
-			);
-		}
-
-		$chunk_count = 10;
-		$chunks      = array_chunk( $products, $chunk_count );
-
-		foreach ( $chunks as $chunk ) {
-			WC()->queue()->add(
-				'tryaura_bulk_update_products_try_on',
-				array(
-					'product_ids' => $chunk,
-					'enabled'     => $enabled,
-				),
-				'tryaura'
-			);
-		}
+		$run   = \Dokan\TryAura\WooCommerce\ProductTryOn::start_run( $enabled );
+		$done  = ! empty( $run['done'] );
+		$count = \Dokan\TryAura\WooCommerce\ProductTryOn::count_products();
 
 		return new WP_REST_Response(
 			array(
-				'message' => sprintf(
-					// translators: %1$d total products, %2$d enable/disable.
-					__( '%1$d products added to queue to %2$s try-on.', 'tryaura' ),
-					$total_products,
-					'yes' === $enabled ? 'enable' : 'disable'
-				),
+				'message' => $this->get_bulk_try_on_message( $enabled, $done, $count ),
+				'enabled' => $enabled,
+				'done'    => $done,
+				'count'   => $count,
 			),
 			200
+		);
+	}
+
+	/**
+	 * Result message for the store-wide Try on switch.
+	 *
+	 * @since PLUGIN_SINCE
+	 *
+	 * @param bool $enabled Whether the switch was turned on.
+	 * @param bool $done    Whether every product was already updated.
+	 * @param int  $count   Number of products the change covers.
+	 *
+	 * @return string
+	 */
+	private function get_bulk_try_on_message( bool $enabled, bool $done, int $count ): string {
+		if ( $done && $enabled ) {
+			return __( 'Try on is now on for all products, except ones you switched off yourself. New products get it too.', 'tryaura' );
+		}
+
+		if ( $done ) {
+			return __( 'Try on is now off for products that had it from this setting. Products you switched on yourself keep it.', 'tryaura' );
+		}
+
+		if ( $enabled ) {
+			return sprintf(
+				/* translators: %s: number of products. */
+				_n(
+					'Enabling Try on across %s product in the background. Products you switched off yourself stay off.',
+					'Enabling Try on across %s products in the background. Products you switched off yourself stay off.',
+					$count,
+					'tryaura'
+				),
+				number_format_i18n( $count )
+			);
+		}
+
+		return sprintf(
+			/* translators: %s: number of products. */
+			_n(
+				'Disabling Try on across %s product in the background. Products you switched on yourself keep it.',
+				'Disabling Try on across %s products in the background. Products you switched on yourself keep it.',
+				$count,
+				'tryaura'
+			),
+			number_format_i18n( $count )
 		);
 	}
 }

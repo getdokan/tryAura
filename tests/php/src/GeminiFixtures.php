@@ -53,6 +53,48 @@ class GeminiFixtures {
 	}
 
 	/**
+	 * A successful `GET /v1beta/models?pageSize=1` response (the key test).
+	 *
+	 * @return array
+	 */
+	public static function models_list(): array {
+		return array(
+			'models'        => array(
+				array(
+					'name'        => 'models/gemini-2.5-flash-image',
+					'displayName' => 'Nano Banana',
+				),
+			),
+			'nextPageToken' => 'tryaura-test-token',
+		);
+	}
+
+	/**
+	 * An error response with a `google.rpc.ErrorInfo` detail, as Google sends
+	 * for key problems, e.g. `API_KEY_INVALID`.
+	 *
+	 * @param int    $code    HTTP / error code.
+	 * @param string $status  Error status string.
+	 * @param string $reason  ErrorInfo reason.
+	 * @param string $message Error message.
+	 *
+	 * @return array
+	 */
+	public static function error_with_reason( int $code, string $status, string $reason, string $message = 'TryAura test error' ): array {
+		$error = self::error( $code, $message, $status );
+
+		$error['error']['details'] = array(
+			array(
+				'@type'  => 'type.googleapis.com/google.rpc.ErrorInfo',
+				'reason' => $reason,
+				'domain' => 'googleapis.com',
+			),
+		);
+
+		return $error;
+	}
+
+	/**
 	 * An error response, matching Gemini's `{ "error": { ... } }` shape.
 	 *
 	 * @param int    $code    Error code.

@@ -378,7 +378,11 @@ class UsageManager {
 		foreach ( $results as &$result ) {
 			$result['object_name'] = '';
 			if ( ! empty( $result['object_id'] ) ) {
-				$result['object_name'] = get_the_title( $result['object_id'] );
+				// Raw title, not get_the_title(): the `the_title` display filters
+				// (wptexturize, convert_chars) turn "-" into "&#8211;" and "&"
+				// into "&#038;". The dashboard renders this as React text, which
+				// escapes it, and decodes any entities still stored in the title.
+				$result['object_name'] = (string) get_post_field( 'post_title', (int) $result['object_id'], 'raw' );
 			}
 			$result['human_time_diff'] = human_time_diff( strtotime( $result['created_at'] ), current_time( 'timestamp' ) ) . ' ' . __( 'ago', 'tryaura' ); // phpcs:ignore WordPress.DateTime.CurrentTimeTimestamp.Requested
 		}

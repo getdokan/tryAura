@@ -1,56 +1,75 @@
+import { useRef } from '@wordpress/element';
 import { User } from 'lucide-react';
+import { __, sprintf } from '@wordpress/i18n';
 import ImagePreview from './ImagePreview';
-import { twMerge } from 'tailwind-merge';
-import { __ } from '@wordpress/i18n';
+import { ACCEPTED_PHOTO_TYPES, getMaxPhotoMb } from './photo';
 
 function UploadImage( {
 	onFileChange,
 	userImages,
 	removeUserImage,
+	isBusy = false,
 }: {
 	onFileChange: any;
-	userImages: [];
+	userImages: string[];
 	removeUserImage: ( idx: number ) => void;
+	isBusy?: boolean;
 } ) {
+	const inputRef = useRef< HTMLInputElement | null >( null );
+	const hasPhoto = userImages.length > 0;
+
 	return (
-		<div className="w-full">
-			<label htmlFor="image-upload" className="block cursor-pointer">
-				<input
-					type="file"
-					id="image-upload"
-					accept="image/*"
-					multiple={ false }
-					onChange={ onFileChange }
-					className="hidden"
+		<div className="w-full flex flex-col gap-2">
+			{ /* Visually hidden, not display:none, so keyboard users can reach it. */ }
+			<input
+				ref={ inputRef }
+				type="file"
+				id="image-upload"
+				accept={ ACCEPTED_PHOTO_TYPES.join( ',' ) }
+				multiple={ false }
+				onChange={ onFileChange }
+				disabled={ isBusy }
+				tabIndex={ hasPhoto ? -1 : 0 }
+				className="peer sr-only"
+				aria-describedby="tryaura-tryon-photo-format"
+			/>
+
+			{ hasPhoto ? (
+				<ImagePreview
+					src={ userImages[ 0 ] }
+					onChange={ () => inputRef.current?.click() }
+					onRemove={ () => removeUserImage( 0 ) }
+					isBusy={ isBusy }
 				/>
-
-				{ userImages.length > 0 ? (
-					<ImagePreview
-						userImages={ userImages }
-						removeUserImage={ removeUserImage }
+			) : (
+				<label
+					htmlFor="image-upload"
+					className="block m-0 cursor-pointer rounded-[5px] border-2 border-dashed border-[#D4D4D8] bg-[#F8F9F8] px-6 py-10 text-center transition-colors duration-200 hover:border-[#828282] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#25252D]"
+				>
+					<User
+						size={ 20 }
+						className="mx-auto text-[#5C5C66]"
+						aria-hidden="true"
 					/>
-				) : (
-					<div className="rounded-[5px] border-2 border-dashed border-[#E0E0E0] bg-[#F8F9F8] px-8 py-12 text-center shadow-sm hover:border-gray-400 transition-colors duration-200">
-						<User size={ 20 } className="mx-auto text-[#828282]" />
+					<span className="block mt-[6px] text-[14px] font-[600] text-primary">
+						{ __( 'Add your photo', 'tryaura' ) }
+					</span>
+					<span className="block mt-[2px] text-[12px] leading-[18px] text-[#5C5C66]">
+						{ __( 'Select a photo from your device', 'tryaura' ) }
+					</span>
+				</label>
+			) }
 
-						<p className="m-0 mt-[6px] text-[14px] font-[600] text-primary">
-							{ __( 'Add Your Image', 'tryaura' ) }
-						</p>
-
-						<p className="m-0 mt-[6px] text-[12px] leading-[18px] font-[400] text-[#828282]">
-							{ __(
-								'Supports: jpg, png, and img formats.',
-								'tryaura'
-							) }
-							<br />
-							{ __(
-								'File size must be under 20 MB.',
-								'tryaura'
-							) }
-						</p>
-					</div>
+			<p
+				id="tryaura-tryon-photo-format"
+				className="m-0 text-[12px] leading-[18px] text-[#5C5C66]"
+			>
+				{ sprintf(
+					/* translators: %s: largest photo size accepted, in MB. */
+					__( 'JPG or PNG, up to %s MB', 'tryaura' ),
+					getMaxPhotoMb()
 				) }
-			</label>
+			</p>
 		</div>
 	);
 }

@@ -1,11 +1,15 @@
-import ImagePreview from './ImagePreview';
+import { Camera } from 'lucide-react';
 import { __ } from '@wordpress/i18n';
+import ImagePreview from './ImagePreview';
+
+const cameraButtonClassName =
+	'inline-flex items-center justify-center gap-2 m-0 mx-auto min-h-10 rounded-[5px] border border-solid border-black bg-black px-8 py-2 text-[14px] font-medium leading-5 text-white cursor-pointer hover:bg-[#25252D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25252D] disabled:cursor-not-allowed disabled:opacity-60';
 
 function UseCamera( {
 	cameraActive,
 	capture,
 	videoRef,
-	isBusy,
+	isBusy = false,
 	userImages,
 	removeUserImage,
 	startCamera,
@@ -13,25 +17,26 @@ function UseCamera( {
 	cameraActive: boolean;
 	capture: any;
 	videoRef: any;
-	isBusy: boolean;
-	userImages: [];
+	isBusy?: boolean;
+	userImages: string[];
 	removeUserImage: ( idx: number ) => void;
 	startCamera: () => void;
 } ) {
 	return (
 		<div className="w-full">
 			{ cameraActive && (
-				<div className="w-full flex flex-col gap-[20px]">
+				<div className="w-full flex flex-col gap-[16px]">
 					<video
 						ref={ videoRef }
 						autoPlay
 						playsInline
 						muted
-						className="w-full h-full bg-[#000] block"
+						className="block w-full h-60 sm:h-72 object-contain bg-black rounded-[5px]"
 					/>
 
 					<button
-						className="bg-[#000000] text-white px-[50px] py-[10px] cursor-pointer mx-auto"
+						type="button"
+						className={ cameraButtonClassName }
 						onClick={ capture }
 						disabled={ ! cameraActive || isBusy }
 					>
@@ -40,25 +45,28 @@ function UseCamera( {
 				</div>
 			) }
 
-			<div className="flex flex-col w-full gap-[20px]">
-				{ userImages.length > 0 && ! cameraActive && (
-					<div className="rounded-[5px] border-2 border-dashed border-[#E0E0E0] bg-[#F8F9F8] p-[8px] text-center">
-						<ImagePreview
-							userImages={ userImages }
-							removeUserImage={ removeUserImage }
-						/>
-					</div>
-				) }
+			{ ! cameraActive && userImages.length > 0 && (
+				<ImagePreview
+					src={ userImages[ 0 ] }
+					onChange={ startCamera }
+					onRemove={ () => removeUserImage( 0 ) }
+					isBusy={ isBusy }
+				/>
+			) }
 
-				{ ! cameraActive && (
+			{ ! cameraActive && userImages.length === 0 && (
+				<div className="flex w-full flex-col items-center rounded-[5px] border-2 border-dashed border-[#D4D4D8] bg-[#F8F9F8] px-6 py-10">
 					<button
-						className="bg-[#000000] text-white px-[50px] py-[10px] cursor-pointer mx-auto"
+						type="button"
+						className={ cameraButtonClassName }
 						onClick={ startCamera }
+						disabled={ isBusy }
 					>
-						{ __( 'Recapture', 'tryaura' ) }
+						<Camera size={ 16 } aria-hidden="true" />
+						{ __( 'Turn on camera', 'tryaura' ) }
 					</button>
-				) }
-			</div>
+				</div>
+			) }
 		</div>
 	);
 }

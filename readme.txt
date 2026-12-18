@@ -31,9 +31,9 @@ The result is a faster path from a basic product photo to a polished product pho
 
 === 🎊 New: Creative Controls in TryAura Lite ===
 
-* **More accurate AI product images.** Add reference images from different angles, exclude unwanted elements with a negative prompt, and keep product shape, colour, details, text, and logos more consistent for clearer visuals.
+* **More accurate AI product images.** Add reference images from different angles to keep product shape, colour, details, text, and logos more consistent for clearer visuals.
 * **Faster scene creation.** Pick studio white, lifestyle, marble, wood table, outdoor, and other ready-made settings. Generated images now follow your Background Preference and Output Style.
-* **Image resolution control.** Choose a supported aspect ratio and generate at 1K, 2K, or 4K with automatic compatible model selection.
+* **Image resolution control.** Generate at 1K, 2K, or 4K with automatic compatible model selection.
 * **Better apparel presentation and image SEO.** Create On model apparel images and receive descriptive AI alt text with every generated image.
 * **A smoother admin workflow.** Cancel a running generation and reach support, documentation, FAQ, changelog, and feature requests from the new Admin Top Bar.
 
@@ -41,7 +41,7 @@ The result is a faster path from a basic product photo to a polished product pho
 
 * **Start from a look.** Use six curated eCommerce presets or save your own presets to your account for reuse across browsers and devices.
 * **Edit instead of regenerating.** Remove text or objects, recolour, clean up imperfections, swap backgrounds, or enter a custom instruction. Ghost mannequin output presents apparel without a visible model.
-* **Direct every product video.** Choose from 15 camera motions, set first and last frames, add reference images, select 4, 6, or 8 seconds, choose up to 4K on supported models, and refine the clip with a negative prompt.
+* **Direct every product video.** Choose from 14 camera motions, set first and last frames, add reference images, select 4, 6, or 8 seconds, choose up to 4K on supported models, and refine the clip with a negative prompt.
 
 Find step-by-step setup guides and tutorials in the [product documentation](https://storepulse.co/tryaura/docs/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo) to get the most out of every feature.
 
@@ -58,7 +58,7 @@ If you have additional questions or need assistance, please [contact our team](h
 * **Create apparel visuals** with On model output or Ghost mannequin
 * **Edit existing product images** by removing text or objects, recolouring products, cleaning up blemishes, and swapping backgrounds
 * **Create product videos** that turn static images into short, engaging clips
-* **Control product video motion** with 15 camera motions, first and last frames, reference images, duration, resolution, and negative prompts
+* **Control product video motion** with 14 camera motions, first and last frames, reference images, duration, resolution, and negative prompts
 * **Generate blog featured images** for content that matches your store
 * **Build any visually driven WooCommerce store** for fashion, apparel, beauty, jewelry, accessories, and lifestyle products
 * **Virtual mirrors** that let customers try the product on themselves
@@ -116,9 +116,9 @@ Built-in presets are designed specifically for eCommerce product presentation, s
 * **Background preferences.** Choose Studio, Custom, Natural, or Plain
 * **Output styles.** Choose Photo Realistic, Studio Mockup, or Model Shoot
 * **Reference images.** Attach extra product shots to improve shape, colour, and detail accuracy
-* **Image negative prompt.** Describe anything you want excluded from the generated image
+* **Image negative prompt.** TryAura Pro lets you describe anything you want excluded from the generated image
 * **Image resolution.** Generate 1K, 2K, or 4K output with automatic compatible model selection
-* **Aspect ratio control.** Choose 1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, or 21:9
+* **Aspect ratio control.** Generate square (1:1) images, and choose 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, or 21:9 with TryAura Pro
 * **Custom prompt box.** Describe the exact AI product image you want on the Starter plan and above
 * **Start from a look.** TryAura Pro includes six curated looks and lets you save reusable custom looks to your account
 
@@ -193,10 +193,11 @@ Upgrade to a [Pro plan](https://storepulse.co/tryaura/pricing/?utm_source=wordpr
 * **Product image editing and protected cleanup.** Remove text or objects, recolour, swap backgrounds, or clear wrinkles, dust, lint, and blemishes while protecting shape, colour, text, and logos
 * **Ghost mannequin apparel output.** Show garments in their natural worn shape without a visible model
 * **Product video generation.** Turn existing product visuals into short product videos
-* **Motion and frame direction.** Choose from 15 camera motions and set the first and last frames
+* **Motion and frame direction.** Choose from 14 camera motions and set the first and last frames
 * **Video product accuracy.** Add reference images and an editable negative prompt
 * **Video duration and resolution.** Create 4, 6, or 8 second clips at 720p or 1080p, with 4K on supported models
 * **Custom prompt field.** Describe the exact visual you want for full control over results
+* **Image negative prompt.** Describe anything you want kept out of the generated image
 * **Image and video aspect ratios.** Prepare visuals for product pages, social media, and ads
 * **Video thumbnail generation.** Create or customize thumbnails to improve first impressions
 * **Multi-site licensing.** Use TryAura across multiple WooCommerce sites on Professional and Agency plans
@@ -259,7 +260,7 @@ Customer try-on photos are used only to generate the requested preview and are n
 [TryAura](https://storepulse.co/tryaura/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo) is a WooCommerce plugin that helps you upgrade product images, create short videos, and enable virtual try-on directly inside your store. You select a product, generate visuals, and publish them to your product pages. 
 
 = What is new in TryAura 2.0? =
-TryAura 2.0 adds reference images, ready-made scene staging, 1K, 2K, and 4K image output, image negative prompts, automatic AI alt text, On model apparel output, clearer generation controls, and a new admin top bar. TryAura Pro adds reusable looks, product image editing, protected cleanup, Ghost mannequin output, 15 camera motions, first and last frames, video reference images, video duration and resolution controls, and editable video negative prompts.
+TryAura 2.0 adds reference images, ready-made scene staging, 1K, 2K, and 4K image output, automatic AI alt text, On model apparel output, clearer generation controls, and a new admin top bar. TryAura Pro adds reusable looks, product image editing, protected cleanup, Ghost mannequin output, image negative prompts, extra image aspect ratios beyond square, 14 camera motions, first and last frames, video reference images, video duration and resolution controls, and editable video negative prompts.
 
 = How does virtual try-on help with conversions and returns? =
 A virtual try-on, or virtual mirror, helps shoppers see how a product looks before buying. Clearer product visualization reduces hesitation and supports more confident decisions, which helps with engagement and fewer surprises after purchase.
@@ -350,8 +351,8 @@ This may have bugs and lack of many features. If you want to contribute on this 
 - **new:** Added an image Resolution control with 1K, 2K and 4K output.
 - **new:** Expanded background and scene staging with Lifestyle, Marble surface, Wood table, Outdoor and Room/interior options alongside the existing Plain, Studio and Natural.
 - **new:** Added AI-generated alt text for every image, editable before saving and written to the attachment's alt text for SEO and accessibility.
-- **new:** Added a negative prompt field to steer the AI away from unwanted elements.
-- **update:** Renamed "Image Size" to "Aspect Ratio" and limited the choices to the ratios Gemini officially supports (1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9).
+- **new:** Added a negative prompt field to steer the AI away from unwanted elements, available with TryAura Pro.
+- **update:** Renamed "Image Size" to "Aspect Ratio" and limited the choices to the ratios Gemini officially supports (1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9). Square (1:1) is included; the other ratios are available with TryAura Pro.
 - **update:** Your typed instruction now leads the image prompt instead of being placed behind a fixed try-on template, so custom directions carry more weight.
 - **update:** Shortened the enhancer tabs to Image, Video and Edit.
 - **update:** The saved image model is now validated against the available model list, and a decommissioned preview model is no longer used as a fallback.

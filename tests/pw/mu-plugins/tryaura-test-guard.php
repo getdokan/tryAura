@@ -2,8 +2,9 @@
 /**
  * Plugin Name: TryAura Test Guard
  * Description: Test-environment only. Stubs every Gemini call (so the server-side
- *              try-on path never spends a token) and blocks wordpress.org update
- *              checks that stall admin renders. See docs/adr/0002.
+ *              try-on path never spends a token), blocks wordpress.org update
+ *              checks that stall admin renders, and stores a mock TryAura Pro
+ *              license with a mocked Appsero license server. See docs/adr/0002.
  */
 
 // phpcs:disable
@@ -57,33 +58,68 @@ add_filter(
 			return new WP_Error( 'tryaura_test_http_blocked', 'wordpress.org HTTP disabled in test env' );
 		}
 
+		// Mock the Appsero license server. Activating Pro schedules Appsero's
+		// license check to run on the next page load; against the real server the
+		// mock key below fails and Appsero would save status "deactivate" over it.
+		// The license check gets a valid answer; every other Appsero call (usage
+		// tracking, update checks) is blocked so the test env never reaches it.
+		if ( '' !== $host && false !== strpos( $host, 'appsero.com' ) ) {
+			$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+
+			if ( false !== strpos( $path, '/license/' ) && '/check' === substr( $path, -6 ) ) {
+				return array(
+					'response' => array( 'code' => 200, 'message' => 'OK' ),
+					'body'     => wp_json_encode(
+						array(
+							'success'           => true,
+							'remaining'         => 1,
+							'activation_limit'  => 1,
+							'expiry_days'       => false,
+							'title'             => 'E2E test license',
+							'source_identifier' => 'e2e',
+							'recurring'         => false,
+						)
+					),
+					'headers'  => array(),
+				);
+			}
+
+			return new WP_Error( 'tryaura_test_http_blocked', 'Appsero HTTP disabled in test env' );
+		}
+
 		return $pre;
 	},
 	10,
 	3
 );
 
-// --- Simulate an active TryAura Pro license in the test env. Real activation needs a
-// valid key + the Appsero license server; CI has neither. Faking the option Appsero
+// --- Store a mock TryAura Pro license in the test env. Real activation needs a
+// valid key + the Appsero license server; CI has neither. Saving the option Appsero
 // reads ({ key, status: 'activate' }) makes is_valid() → true, cascading to
-// is_pro_exists() AND loading the Pro feature UI. Only applies when tryaura-pro is
-// active, so @lite runs (Pro deactivated) are unaffected. ---
-add_filter(
-	'pre_option_tryaura_pro_license',
-	static function ( $pre ) {
-		if ( ! function_exists( 'is_plugin_active' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/plugin.php';
-		}
-		if ( is_plugin_active( 'tryaura-pro/tryaura-pro.php' ) ) {
-			return array(
+// is_pro_exists() AND loading the Pro feature UI. Written here, before Pro loads,
+// because is_valid() caches its answer for the rest of the request. Only runs while
+// tryaura-pro is active, so @lite runs (Pro deactivated) are unaffected. The
+// Appsero mock above keeps the scheduled license check from overwriting it. ---
+if ( in_array( 'tryaura-pro/tryaura-pro.php', (array) get_option( 'active_plugins', array() ), true ) ) {
+	$tryaura_e2e_license = get_option( 'tryaura_pro_license' );
+
+	if (
+		! is_array( $tryaura_e2e_license )
+		|| 'e2e-test-key' !== ( $tryaura_e2e_license['key'] ?? '' )
+		|| 'activate' !== ( $tryaura_e2e_license['status'] ?? '' )
+	) {
+		update_option(
+			'tryaura_pro_license',
+			array(
 				'key'         => 'e2e-test-key',
 				'status'      => 'activate',
 				'expiry_days' => false,
-			);
-		}
-		return $pre;
-	},
-	10
-);
+			),
+			false
+		);
+	}
+
+	unset( $tryaura_e2e_license );
+}
 
 // phpcs:enable

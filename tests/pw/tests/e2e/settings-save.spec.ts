@@ -1,5 +1,4 @@
 import { test, expect, Page } from '@playwright/test';
-import { loginAsAdmin } from '../../utils/auth';
 
 /**
  * Open the Gemini screen with no key saved, so the spec behaves the same on a
@@ -27,9 +26,6 @@ async function openDisconnected( page: Page ) {
 }
 
 test.describe( 'Gemini settings', { tag: '@lite' }, () => {
-	test.beforeEach( async ( { page } ) => {
-		await loginAsAdmin( page );
-	} );
 
 	test( 'saves the API key and shows a success message', async ( {
 		page,

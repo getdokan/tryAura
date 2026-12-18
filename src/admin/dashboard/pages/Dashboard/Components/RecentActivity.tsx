@@ -4,6 +4,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 import { Image, Video, Eye } from 'lucide-react';
 import { applyFilters } from '@wordpress/hooks';
+import { decodeEntities } from '@wordpress/html-entities';
 
 function RecentActivity( {
 	className = '',
@@ -90,8 +91,11 @@ function RecentActivity( {
 		if ( custom ) {
 			return custom.text;
 		}
+		// Decode to plain text only. It is rendered as a React text node,
+		// which escapes it, so a name with HTML tags shows the tags as text.
+		// Never pass it to RawHTML or dangerouslySetInnerHTML.
 		const objectName = activity.object_name
-			? ` '${ activity.object_name }'`
+			? ` '${ decodeEntities( String( activity.object_name ) ) }'`
 			: '';
 		if ( activity.generated_from === 'tryon' ) {
 			return __( 'Customer virtually tried on', 'tryaura' ) + objectName;

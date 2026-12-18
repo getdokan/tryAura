@@ -15,6 +15,15 @@ remove_action( 'admin_init', '_maybe_update_core' );
 remove_action( 'admin_init', '_maybe_update_plugins' );
 remove_action( 'admin_init', '_maybe_update_themes' );
 
+// --- Skip WooCommerce's setup-wizard redirect after activation. ---
+// Activating WooCommerce sets the _wc_activation_redirect transient, and on the
+// next admin_init WooCommerce redirects to its setup wizard and exits. WP-CLI 3
+// runs `plugin` and `theme` commands in the admin context, so that redirect ends
+// the first such command silently with exit code 0: wp-env's afterStart
+// `wp plugin activate woocommerce tryaura` then never activates tryaura. This
+// filter makes WooCommerce drop the transient without redirecting.
+add_filter( 'woocommerce_prevent_automatic_wizard_redirect', '__return_true' );
+
 // --- Stub Gemini + block wordpress.org, before any real request goes out. ---
 add_filter(
 	'pre_http_request',

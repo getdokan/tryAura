@@ -100,6 +100,21 @@ jobs:
                   npx playwright install --with-deps chromium
                   npx wp-env start
 
+            # wp-env hides the afterStart output, so a failed activation would
+            # otherwise only show up as every spec failing. Stop here instead, and
+            # re-run the activation so its real error lands in the log.
+            - name: Check plugins are active
+              working-directory: tests/pw
+              run: |
+                  npx wp-env run tests-cli wp plugin list --fields=name,status,version
+                  for plugin in woocommerce tryaura; do
+                      if ! npx wp-env run tests-cli wp plugin is-active "$plugin"; then
+                          echo "::error::$plugin is not active after wp-env start"
+                          npx wp-env run tests-cli wp plugin activate "$plugin" || true
+                          exit 1
+                      fi
+                  done
+
             # test:lite deactivates Pro first, so these run against a genuine
             # free-only install even when Pro is present.
             - name: Run @lite specs

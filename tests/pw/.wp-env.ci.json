@@ -16,6 +16,7 @@
 	"config": {
 		"WP_DEBUG": true,
 		"WP_DEBUG_DISPLAY": false,
+		"WP_MEMORY_LIMIT": "512M",
 		"WP_AUTO_UPDATE_CORE": false,
 		"AUTOMATIC_UPDATER_DISABLED": true
 	},

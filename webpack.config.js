@@ -42,6 +42,20 @@ module.exports = {
 			'./src/admin/product-video-gallery/index.tsx',
 		'frontend/product-video/index': './src/frontend/product-video/index.tsx',
 	},
+	module: {
+		...defaultConfig.module,
+		rules: [
+			...defaultConfig.module.rules,
+			// The src/components barrel re-exports GoogleGenAI for the `components`
+			// library (Pro imports it from there). @google/genai's browser build is one
+			// self-contained module, so flagging it side-effect free lets bundles that
+			// never use GoogleGenAI, such as the storefront try-on, drop it.
+			{
+				test: /[\\/]node_modules[\\/]@google[\\/]genai[\\/]/,
+				sideEffects: false,
+			},
+		],
+	},
 	plugins: [
 		...defaultConfig.plugins.filter(
 			( plugin ) =>

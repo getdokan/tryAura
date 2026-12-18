@@ -1,2 +1,27 @@
 @import "../../base-tailwind.css";
 @source "../tryon/**/*.{ts,tsx,js,jsx,php,html}";
+
+// Stop the product page scrolling behind the open try-on window.
+body.tryaura-tryon-open {
+	overflow: hidden;
+}
+
+// Theme button and heading rules are not layered, so they beat Tailwind's
+// preflight. Reset the properties the utilities in the window do not set.
+// Scoped to the try-on window only.
+.tryaura .tryaura-tryon-dialog {
+
+	button,
+	h2,
+	h3 {
+		font-family: inherit;
+		letter-spacing: normal;
+		text-transform: none;
+		text-shadow: none;
+	}
+
+	button {
+		box-shadow: none;
+		min-width: 0;
+	}
+}

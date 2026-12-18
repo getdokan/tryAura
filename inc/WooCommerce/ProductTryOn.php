@@ -2,7 +2,7 @@
 /**
  * Per-product Try on state and the store-wide switch.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @package TryAura
  */
@@ -22,77 +22,77 @@ if ( ! defined( 'ABSPATH' ) ) {
  * only touches products the switch is responsible for, so a product switched off by hand
  * stays off, and a product switched on by hand keeps Try on when the switch is turned off.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 class ProductTryOn {
 
 	/**
 	 * Meta key recording who set the product's Try on state.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const SOURCE_META_KEY = '_tryaura_try_on_source';
 
 	/**
 	 * Source: the merchant switched Try on by hand for this product.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const SOURCE_MANUAL = 'manual';
 
 	/**
 	 * Source: the store-wide switch set Try on for this product.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const SOURCE_STORE = 'store';
 
 	/**
 	 * Action Scheduler hook that runs one batch of a store-wide change.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const BATCH_HOOK = 'tryaura_store_wide_try_on_batch';
 
 	/**
-	 * Action Scheduler hook used before PLUGIN_SINCE. Jobs queued before an upgrade still run.
+	 * Action Scheduler hook used before 2.2.0. Jobs queued before an upgrade still run.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const LEGACY_BULK_HOOK = 'tryaura_bulk_update_products_try_on';
 
 	/**
 	 * Option holding the current store-wide run.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const RUN_OPTION = 'tryaura_store_wide_try_on_run';
 
 	/**
 	 * Option marking that existing products were brought under the store-wide switch rules.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const VERSION_OPTION = 'tryaura_store_wide_try_on_version';
 
 	/**
 	 * Plugin settings option that holds the store-wide switch.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const SETTINGS_OPTION = 'tryaura_settings';
 
 	/**
 	 * Products handled by one batch, unless filtered.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const DEFAULT_BATCH_SIZE = 100;
 
 	/**
 	 * Class constructor.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public function __construct() {
 		// Products created through WooCommerce (admin, REST API, import, duplicate). Runs after the product's own meta is saved.
@@ -108,7 +108,7 @@ class ProductTryOn {
 	/**
 	 * Whether Try on is switched on for a product.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $product_id Product ID.
 	 *
@@ -121,7 +121,7 @@ class ProductTryOn {
 	/**
 	 * Who set the product's Try on state: `manual`, `store`, or empty when nobody has yet.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $product_id Product ID.
 	 *
@@ -134,7 +134,7 @@ class ProductTryOn {
 	/**
 	 * Whether the store-wide "Enable for All Products" switch is on.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return bool
 	 */
@@ -148,7 +148,7 @@ class ProductTryOn {
 	/**
 	 * Save the store-wide switch, keeping the rest of the settings as they are.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param bool $enabled Whether the switch is on.
 	 *
@@ -173,7 +173,7 @@ class ProductTryOn {
 	/**
 	 * Switch Try on for one product by hand. Store-wide changes leave it alone afterwards.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int  $product_id Product ID.
 	 * @param bool $enabled    Whether Try on is on.
@@ -191,11 +191,11 @@ class ProductTryOn {
 	 * Products switched by hand are left alone. Switching off only turns off products that
 	 * have Try on from the switch; a product that never had Try on is not touched.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int  $product_id Product ID.
 	 * @param bool $enabled    Whether the store-wide switch is on.
-	 * @param bool $legacy     Whether this run brings data from before PLUGIN_SINCE under the rules,
+	 * @param bool $legacy     Whether this run brings data from before 2.2.0 under the rules,
 	 *                         with the switch already on.
 	 *
 	 * @return bool Whether the product's Try on state changed.
@@ -237,7 +237,7 @@ class ProductTryOn {
 	/**
 	 * Give a product created through WooCommerce Try on when the store-wide switch is on.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $product_id Product ID.
 	 *
@@ -253,7 +253,7 @@ class ProductTryOn {
 	 * Only updates: WooCommerce saves a new product's own meta after `save_post`, so new
 	 * products are handled on `woocommerce_new_product` instead.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int      $post_id Post ID.
 	 * @param \WP_Post $post    Post object.
@@ -272,7 +272,7 @@ class ProductTryOn {
 	/**
 	 * Switch Try on on for a product nobody has decided on yet, when the store-wide switch is on.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $product_id Product ID.
 	 *
@@ -306,10 +306,10 @@ class ProductTryOn {
 	 * Replaces any run still in progress. The work is split into batches run by Action
 	 * Scheduler, so stores of any size finish without a timeout.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param bool $enabled             Whether the store-wide switch is on.
-	 * @param bool $legacy              Whether to bring data from before PLUGIN_SINCE under the rules.
+	 * @param bool $legacy              Whether to bring data from before 2.2.0 under the rules.
 	 * @param bool $run_first_batch_now Run the first batch in this request, so small stores finish at once.
 	 *
 	 * @return array The run: id, enabled, legacy, started, done (timestamp, 0 while running).
@@ -346,7 +346,7 @@ class ProductTryOn {
 	/**
 	 * Run one batch of a store-wide change, then queue the next one.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $run_id   Run the batch belongs to. A batch of a replaced run does nothing.
 	 * @param int    $after_id Handle products with a higher ID than this.
@@ -394,7 +394,7 @@ class ProductTryOn {
 	/**
 	 * The current or last store-wide run.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param bool $fresh Skip this request's option cache, to see a run started by another request.
 	 *
@@ -419,7 +419,7 @@ class ProductTryOn {
 	/**
 	 * Whether a run is the current one and still has products to do.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param array  $run    Run as stored.
 	 * @param string $run_id Run ID a batch belongs to.
@@ -433,7 +433,7 @@ class ProductTryOn {
 	/**
 	 * Number of products a store-wide change covers, not counting trashed ones.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return int
 	 */
@@ -448,11 +448,11 @@ class ProductTryOn {
 	/**
 	 * Bring existing products under the store-wide switch rules, once.
 	 *
-	 * Before PLUGIN_SINCE the switch ran once over the products that existed then, so
+	 * Before 2.2.0 the switch ran once over the products that existed then, so
 	 * products added later were left off. When the switch is on, one background run
 	 * switches those on, and keeps products the merchant switched off by hand off.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return void
 	 */
@@ -471,7 +471,7 @@ class ProductTryOn {
 	/**
 	 * Products handled by one batch.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return int
 	 */
@@ -479,7 +479,7 @@ class ProductTryOn {
 		/**
 		 * Filters how many products one batch of a store-wide Try on change handles.
 		 *
-		 * @since PLUGIN_SINCE
+		 * @since 2.2.0
 		 *
 		 * @param int $batch_size Products per batch. Default 100.
 		 */
@@ -492,7 +492,7 @@ class ProductTryOn {
 	 * Drafts, private, pending and trashed products are included, so none of them keeps a
 	 * state the switch no longer gives it.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $after_id Cursor: return IDs above this.
 	 * @param int $limit    Maximum number of IDs.
@@ -517,7 +517,7 @@ class ProductTryOn {
 	/**
 	 * Queue a batch with Action Scheduler.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $run_id   Run ID.
 	 * @param int    $after_id Cursor.
@@ -542,7 +542,7 @@ class ProductTryOn {
 	/**
 	 * Cancel batches of earlier runs that have not started yet.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return void
 	 */

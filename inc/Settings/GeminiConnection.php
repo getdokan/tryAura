@@ -33,14 +33,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * interval (one day by default). The admin app then re-tests the saved key once,
  * in the background, through `POST tryaura/v1/settings/gemini/verify`.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 class GeminiConnection {
 
 	/**
 	 * Option that stores the last test result.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @var string
 	 */
@@ -54,7 +54,7 @@ class GeminiConnection {
 	/**
 	 * Connection status of the saved key, as sent to the admin app.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return array {
 	 *     @type string      $status     One of the STATUS_* constants.
@@ -83,7 +83,7 @@ class GeminiConnection {
 		 * How long a stored Gemini key test result is trusted before the admin
 		 * app re-tests the saved key (in seconds). Return 0 to never re-test.
 		 *
-		 * @since PLUGIN_SINCE
+		 * @since 2.2.0
 		 *
 		 * @param int $interval Default one day.
 		 */
@@ -103,7 +103,7 @@ class GeminiConnection {
 	 * Passing problems (network, quota, Google outages) are not stored: they say
 	 * nothing about the key, and storing them would hide a good key's status.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $api_key The key that was tested.
 	 * @param array  $result  Result of GeminiKeyValidator::validate().
@@ -135,7 +135,7 @@ class GeminiConnection {
 	/**
 	 * Forget the stored test result.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return void
 	 */
@@ -146,7 +146,7 @@ class GeminiConnection {
 	/**
 	 * Whether a key matches the saved key.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $api_key Key to compare.
 	 *
@@ -161,7 +161,7 @@ class GeminiConnection {
 	/**
 	 * One-way fingerprint of a key, so the record never holds the key itself.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $api_key The key.
 	 *
@@ -174,7 +174,7 @@ class GeminiConnection {
 	/**
 	 * Read the stored record.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return array Empty when missing or malformed.
 	 */
@@ -191,7 +191,7 @@ class GeminiConnection {
 	/**
 	 * Build a status array.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string   $status      One of the STATUS_* constants.
 	 * @param string   $reason      Failure reason.

@@ -3,7 +3,7 @@ import * as actionTypes from './action-types';
 /**
  * Which Gemini key request is in flight, if any.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export type GeminiRequest = '' | 'connect' | 'disconnect' | 'verify';
 
@@ -14,7 +14,7 @@ export type GeminiRequest = '' | 'connect' | 'disconnect' | 'verify';
  * `quota_exceeded`, `permission_denied`, `network_error`,
  * `service_unavailable`, `unknown`, or a REST error code.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export interface GeminiError {
 	reason: string;
@@ -24,7 +24,7 @@ export interface GeminiError {
 /**
  * Result of a Gemini key action. The actions never throw.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export type GeminiResult =
 	| { success: true; settings: any }
@@ -52,7 +52,7 @@ export function setIsSaving( isSaving: boolean ) {
 }
 
 /**
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param request The Gemini key request in flight, or '' when none.
  */
@@ -64,7 +64,7 @@ export function setGeminiRequest( request: GeminiRequest ) {
 }
 
 /**
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param error Why the last background re-test of the saved key failed, or null.
  */
@@ -76,7 +76,7 @@ export function setGeminiVerifyError( error: GeminiError | null ) {
 }
 
 /**
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param attempted Whether the saved key was re-tested during this page load.
  */
@@ -120,7 +120,7 @@ function toGeminiError( error: any ): GeminiError {
  * Test a Gemini key and save it (with the model choices) if Google accepts it.
  * A key that fails the test is not saved.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param args
  * @param args.apiKey     The key to test.
@@ -157,7 +157,7 @@ export function* connectGemini( {
 /**
  * Remove the saved Gemini key. Other settings are kept.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export function* disconnectGemini(): Generator< any, GeminiResult, any > {
 	yield setGeminiRequest( 'disconnect' );
@@ -181,7 +181,7 @@ export function* disconnectGemini(): Generator< any, GeminiResult, any > {
  * Re-test the saved Gemini key in the background and store the result.
  * Called once per page load when `gemini_connection.needsCheck` is true.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export function* verifyGeminiConnection(): Generator< any, GeminiResult, any > {
 	yield setGeminiVerifyAttempted( true );

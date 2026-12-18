@@ -164,7 +164,7 @@ class WooCommerce {
 	/**
 	 * Bulk update products try-on visibility.
 	 *
-	 * Handles jobs queued before PLUGIN_SINCE. Products switched by hand are left alone.
+	 * Handles jobs queued before 2.2.0. Products switched by hand are left alone.
 	 *
 	 * @param array  $product_ids Array of product IDs.
 	 * @param string $enabled 'yes' or 'no'.

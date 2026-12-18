@@ -1,16 +1,16 @@
 # Copyright (c) 2026 Dokan Inc. All Rights Reserved.
 msgid ""
 msgstr ""
-"Project-Id-Version: TryAura: AI Virtual Try-On, Product Visualization & Product Videos for WooCommerce 2.0.0\n"
+"Project-Id-Version: TryAura: AI Virtual Try-On, Product Visualization & Product Videos for WooCommerce 2.2.0\n"
 "Report-Msgid-Bugs-To: https://dokan.co/contact/\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-07-29T07:48:55+00:00\n"
+"POT-Creation-Date: 2026-12-18T10:17:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.11.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: tryaura\n"
 
 #. Plugin Name of the plugin
@@ -106,7 +106,7 @@ msgstr ""
 msgid "1 image"
 msgstr ""
 
-#: inc/Database/UsageManager.php:352
+#: inc/Database/UsageManager.php:387
 msgid "ago"
 msgstr ""
 
@@ -122,18 +122,37 @@ msgstr ""
 msgid "Product not found"
 msgstr ""
 
-#: inc/Rest/SettingsController.php:168
+#: inc/Rest/SettingsController.php:377
+msgid "The Gemini settings are read-only on this site."
+msgstr ""
+
+#: inc/Rest/SettingsController.php:402
 msgid "WooCommerce is not active."
 msgstr ""
 
-#: inc/Rest/SettingsController.php:189
-msgid "No products found to update."
+#: inc/Rest/SettingsController.php:440
+msgid "Try on is now on for all products, except ones you switched off yourself. New products get it too."
 msgstr ""
 
-#. translators: %1$d total products, %2$d enable/disable.
-#: inc/Rest/SettingsController.php:213
-msgid "%1$d products added to queue to %2$s try-on."
+#: inc/Rest/SettingsController.php:444
+msgid "Try on is now off for products that had it from this setting. Products you switched on yourself keep it."
 msgstr ""
+
+#. translators: %s: number of products.
+#: inc/Rest/SettingsController.php:450
+#, php-format
+msgid "Enabling Try on across %s product in the background. Products you switched off yourself stay off."
+msgid_plural "Enabling Try on across %s products in the background. Products you switched off yourself stay off."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of products.
+#: inc/Rest/SettingsController.php:462
+#, php-format
+msgid "Disabling Try on across %s product in the background. Products you switched on yourself keep it."
+msgid_plural "Disabling Try on across %s products in the background. Products you switched on yourself keep it."
+msgstr[0] ""
+msgstr[1] ""
 
 #: inc/Rest/VideoThumbnailController.php:99
 msgid "Could not generate thumbnail."
@@ -151,6 +170,41 @@ msgstr ""
 msgid "Invalid YouTube URL."
 msgstr ""
 
+#: inc/Settings/GeminiKeyValidator.php:270
+#: build/admin/dashboard/index.js:171
+msgid "Paste your Gemini key first."
+msgstr ""
+
+#: inc/Settings/GeminiKeyValidator.php:273
+msgid "Google did not accept this key. Check that you copied all of it, then try again."
+msgstr ""
+
+#: inc/Settings/GeminiKeyValidator.php:276
+msgid "Billing is not turned on for this key's Google project. Turn on billing in Google AI Studio, then try again."
+msgstr ""
+
+#: inc/Settings/GeminiKeyValidator.php:279
+msgid "This key has used up its Gemini quota. Wait for the quota to reset or raise it in Google AI Studio, then try again."
+msgstr ""
+
+#: inc/Settings/GeminiKeyValidator.php:282
+msgid "This key is not allowed to use the Gemini API. Check the key's API restrictions in Google Cloud, then try again."
+msgstr ""
+
+#: inc/Settings/GeminiKeyValidator.php:285
+msgid "Your site could not reach Google to test the key. Check the server's internet connection, then try again."
+msgstr ""
+
+#: inc/Settings/GeminiKeyValidator.php:288
+msgid "Google could not test the key right now. Try again in a few minutes."
+msgstr ""
+
+#. translators: %d: HTTP status code returned by Google.
+#: inc/Settings/GeminiKeyValidator.php:293
+#, php-format
+msgid "Google could not test this key (error %d). Try again in a few minutes."
+msgstr ""
+
 #: inc/WooCommerce/Admin/ProductGalleryVideo.php:141
 #: build/admin/enhancer/index.js:171
 msgid "Video"
@@ -160,24 +214,16 @@ msgstr ""
 msgid "Add video"
 msgstr ""
 
-#: inc/WooCommerce/WooCommerce.php:57
+#: inc/WooCommerce/WooCommerce.php:65
 msgid "Try-on"
 msgstr ""
 
-#: inc/WooCommerce/WooCommerce.php:146
+#: inc/WooCommerce/WooCommerce.php:148
 msgid "Insufficient permissions."
 msgstr ""
 
-#: inc/WooCommerce/WooCommerce.php:153
+#: inc/WooCommerce/WooCommerce.php:155
 msgid "Invalid product ID."
-msgstr ""
-
-#: build/admin/dashboard/index.js:171
-#: build/admin/dashboard/index.js:175
-#: build/admin/enhancer/index.js:171
-#: build/admin/product-video-gallery/index.js:171
-#: build/components.js:171
-msgid "Unlock advanced features with a pro account."
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
@@ -197,15 +243,19 @@ msgid "Upgrade Now"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
-msgid "Gemini API"
-msgstr ""
-
-#: build/admin/dashboard/index.js:171
 msgid "Connected"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
-msgid "Disconnected"
+msgid "Not Connected"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Checking…"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Gemini API"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
@@ -230,6 +280,18 @@ msgstr ""
 
 #: build/admin/dashboard/index.js:171
 msgid "Enable or disable try-on for all products in your store."
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Live Try-On"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Pro"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Let shoppers see themselves wearing a product on camera, in real time."
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
@@ -305,7 +367,7 @@ msgid "API Token Counts"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
-msgid "Gemini API KEY"
+msgid "Gemini API key"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
@@ -329,15 +391,15 @@ msgid "Back to Settings"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
+msgid "The key was not saved."
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Something went wrong. Try again."
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
 msgid "Gemini API settings saved successfully!"
-msgstr ""
-
-#: build/admin/dashboard/index.js:171
-msgid "Something went wrong"
-msgstr ""
-
-#: build/admin/dashboard/index.js:171
-msgid "API key is required"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
@@ -345,8 +407,21 @@ msgid "Connect"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
+msgid "Save"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Gemini disconnected."
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Disconnect"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
 #: build/admin/enhancer/index.js:171
 #: build/admin/product-video-gallery/index.js:171
+#: build/frontend/tryon/index.js:173
 msgid "Cancel"
 msgstr ""
 
@@ -363,15 +438,27 @@ msgid "API key ?"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
+msgid "These settings are read-only on this site."
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
 msgid "Select Image Model"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
-msgid "Are you sure you want to Enable Bulk Try-On?"
+msgid "Enable Try on for all products?"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
-msgid "This setting will apply try-on functionality to all products."
+msgid "Disable Try on for all products?"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Every product gets Try on, including products you add later. Products where you switched it off yourself stay off."
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
+msgid "Try on is switched off for products that got it from this setting, and new products will not get it. Products where you switched it on yourself keep it."
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
@@ -383,6 +470,10 @@ msgid "Success"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
+msgid "Something went wrong"
+msgstr ""
+
+#: build/admin/dashboard/index.js:171
 msgid "Yes, Enable"
 msgstr ""
 
@@ -391,7 +482,7 @@ msgid "Yes, Disable"
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
-msgid "Save"
+msgid "Every product gets Try on, including products you add later. To switch it off for one product, use the Try-on column in Products."
 msgstr ""
 
 #: build/admin/dashboard/index.js:171
@@ -400,11 +491,13 @@ msgstr ""
 
 #. translators: %s: installed version of the free TryAura plugin.
 #: build/admin/dashboard/index.js:173
+#, js-format
 msgid "Lite v%s"
 msgstr ""
 
 #. translators: %s: installed version of the TryAura Pro plugin.
 #: build/admin/dashboard/index.js:175
+#, js-format
 msgid "Pro v%s"
 msgstr ""
 
@@ -434,6 +527,13 @@ msgstr ""
 
 #: build/admin/dashboard/index.js:175
 msgid "Help menu"
+msgstr ""
+
+#: build/admin/dashboard/index.js:175
+#: build/admin/enhancer/index.js:171
+#: build/admin/product-video-gallery/index.js:171
+#: build/components.js:171
+msgid "Unlock advanced features with a pro account."
 msgstr ""
 
 #: build/admin/dashboard/index.js:175
@@ -510,7 +610,7 @@ msgid "Regenerating…"
 msgstr ""
 
 #: build/admin/enhancer/index.js:171
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:173
 msgid "Download"
 msgstr ""
 
@@ -812,7 +912,6 @@ msgid "Loading…"
 msgstr ""
 
 #: build/admin/enhancer/index.js:171
-#: build/frontend/tryon/index.js:171
 msgid "Congratulations"
 msgstr ""
 
@@ -841,7 +940,6 @@ msgid "Processing results…"
 msgstr ""
 
 #: build/admin/enhancer/index.js:171
-#: build/frontend/tryon/index.js:171
 msgid "Done"
 msgstr ""
 
@@ -870,7 +968,7 @@ msgid "a clean, neutral background"
 msgstr ""
 
 #: build/admin/enhancer/index.js:171
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:174
 msgid "Model did not return an image."
 msgstr ""
 
@@ -879,7 +977,7 @@ msgid "Generation cancelled."
 msgstr ""
 
 #: build/admin/enhancer/index.js:171
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:174
 msgid "Generation failed."
 msgstr ""
 
@@ -908,6 +1006,7 @@ msgid "Add to Media Library"
 msgstr ""
 
 #: build/admin/enhancer/index.js:171
+#: build/frontend/tryon/index.js:173
 msgid "Close"
 msgstr ""
 
@@ -1016,121 +1115,181 @@ msgid "Your browser does not support the video tag."
 msgstr ""
 
 #: build/frontend/tryon/index.js:171
-msgid "Add Your Image"
+#: build/frontend/tryon/index.js:172
+msgid "Your photo"
 msgstr ""
 
 #: build/frontend/tryon/index.js:171
-msgid "Supports: jpg, png, and img formats."
+msgid "Change photo"
 msgstr ""
 
 #: build/frontend/tryon/index.js:171
-msgid "File size must be under 20 MB."
+msgid "Remove"
 msgstr ""
 
 #: build/frontend/tryon/index.js:171
+msgid "Add your photo"
+msgstr ""
+
+#: build/frontend/tryon/index.js:171
+msgid "Select a photo from your device"
+msgstr ""
+
+#. translators: %s: largest photo size accepted, in MB.
+#: build/frontend/tryon/index.js:172
+#, js-format
+msgid "JPG or PNG, up to %s MB"
+msgstr ""
+
+#: build/frontend/tryon/index.js:172
 msgid "Capture"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Recapture"
+#: build/frontend/tryon/index.js:172
+msgid "Turn on camera"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Your Image"
+#: build/frontend/tryon/index.js:172
+msgid "Upload photo"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Upload Image"
+#: build/frontend/tryon/index.js:172
+msgid "Use camera"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Use Camera"
+#: build/frontend/tryon/index.js:172
+msgid "Best results: face the camera, good light, head and shoulders in view"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Product Images"
+#: build/frontend/tryon/index.js:172
+msgid "Your photo is sent to Google's AI service to create the preview. It is not saved on this store."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Generated"
+#: build/frontend/tryon/index.js:172
+msgid "Product images"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Loading"
+#. translators: %d: product image number.
+#: build/frontend/tryon/index.js:173
+#, js-format
+msgid "Product image %d"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Select or capture one or more photos, then click Try On"
+#: build/frontend/tryon/index.js:173
+msgid "Your preview"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Try-On Product"
+#: build/frontend/tryon/index.js:173
+msgid "Your try-on preview"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Photo(s) selected. Click Try to generate."
+#: build/frontend/tryon/index.js:173
+msgid "Creating your preview…"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:173
+msgid "This usually takes 10 to 30 seconds."
+msgstr ""
+
+#: build/frontend/tryon/index.js:173
+msgid "Add your photo, then select Try it on."
+msgstr ""
+
+#: build/frontend/tryon/index.js:173
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: build/frontend/tryon/index.js:173
+msgid "Camera on. Select Capture when ready."
+msgstr ""
+
+#: build/frontend/tryon/index.js:173
+msgid "Photo added. Select Try it on to see your preview."
+msgstr ""
+
+#: build/frontend/tryon/index.js:173
+#: build/frontend/tryon/index.js:174
+msgid "Try it on"
+msgstr ""
+
+#: build/frontend/tryon/index.js:173
+msgid "Please choose a JPG or PNG photo."
+msgstr ""
+
+#. translators: %s: largest photo size accepted, in MB.
+#: build/frontend/tryon/index.js:174
+#, js-format
+msgid "This photo is too large. Please choose one up to %s MB."
+msgstr ""
+
+#: build/frontend/tryon/index.js:174
 msgid "Failed to read one or more files."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:174
 msgid "Camera not ready yet. Please wait a moment and try again."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Photo captured. Click Try to generate."
+#: build/frontend/tryon/index.js:174
+msgid "Unable to access camera."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Camera active — click Capture when ready"
+#: build/frontend/tryon/index.js:174
+msgid "Add your photo to continue"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Preparing images…"
-msgstr ""
-
-#: build/frontend/tryon/index.js:171
-msgid "Generating try-on preview…"
-msgstr ""
-
-#: build/frontend/tryon/index.js:171
-msgid "REST API not configured properly."
-msgstr ""
-
-#: build/frontend/tryon/index.js:171
-msgid "Please select at least one product image."
-msgstr ""
-
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:174
 msgid "Please select or capture your photo first."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Trying…"
+#: build/frontend/tryon/index.js:174
+msgid "Please select at least one product image."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "TRY ON"
+#: build/frontend/tryon/index.js:174
+msgid "REST API not configured properly."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Add To cart"
+#: build/frontend/tryon/index.js:174
+msgid "Trying it on…"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:174
+msgid "Add to cart"
+msgstr ""
+
+#: build/frontend/tryon/index.js:174
+msgid "Log in to try this on"
+msgstr ""
+
+#: build/frontend/tryon/index.js:174
+msgid "Try-on uses your photo, so we ask you to log in first. It takes a few seconds, and we bring you straight back here."
+msgstr ""
+
+#: build/frontend/tryon/index.js:174
+msgid "Log in"
+msgstr ""
+
+#: build/frontend/tryon/index.js:174
+msgid "Create account"
+msgstr ""
+
+#: build/frontend/tryon/index.js:174
+msgid "Not now"
+msgstr ""
+
+#: build/frontend/tryon/index.js:174
 msgid "Loading try-on images.."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:174
 msgid "Images loaded!"
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
+#: build/frontend/tryon/index.js:174
 msgid "No product images found to try on."
 msgstr ""
 
-#: build/frontend/tryon/index.js:171
-msgid "Try on"
+#: build/frontend/tryon/index.js:174
+msgid "See it on you in a few seconds"
 msgstr ""

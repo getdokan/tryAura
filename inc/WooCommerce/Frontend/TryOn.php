@@ -19,21 +19,21 @@ class TryOn {
 	/**
 	 * Query arg that carries the product page to return to after login.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const REDIRECT_QUERY_ARG = 'tryaura_redirect_to';
 
 	/**
 	 * Query arg that carries the nonce for the return link.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const REDIRECT_NONCE_QUERY_ARG = '_tryaura_nonce';
 
 	/**
 	 * Nonce action for the return link.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	public const REDIRECT_NONCE_ACTION = 'tryaura_redirect_to_nonce';
 
@@ -44,7 +44,7 @@ class TryOn {
 	 * current user before `woocommerce_registration_redirect` runs, so the
 	 * URL is read on `wp_loaded`, while the shopper is still a guest.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @var string|null
 	 */
@@ -84,7 +84,7 @@ class TryOn {
 		 *
 		 * Return true to load them on a product where Try on is switched off.
 		 *
-		 * @since PLUGIN_SINCE
+		 * @since 2.2.0
 		 *
 		 * @param bool $should_enqueue Whether Try on is switched on for the product.
 		 * @param int  $product_id     Product ID.
@@ -103,7 +103,7 @@ class TryOn {
 	/**
 	 * Whether Try on is switched on for a product.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $product_id Product ID.
 	 *
@@ -122,7 +122,7 @@ class TryOn {
 	 * Login state comes from here, so the script never asks the REST API
 	 * who the visitor is.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $product_id Product ID.
 	 *
@@ -147,7 +147,7 @@ class TryOn {
 		/**
 		 * Filters the data passed to the storefront try-on script.
 		 *
-		 * @since PLUGIN_SINCE
+		 * @since 2.2.0
 		 *
 		 * @param array $data       Script data, read as `window.tryAura`.
 		 * @param int   $product_id Product ID.
@@ -162,7 +162,7 @@ class TryOn {
 	 * and runs the return redirect. WordPress registration (wp-login.php)
 	 * does neither, so `users_can_register` alone does not count.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return bool
 	 */
@@ -188,7 +188,7 @@ class TryOn {
 	/**
 	 * Read the return URL while the shopper is still a guest.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return void
 	 */
@@ -219,7 +219,7 @@ class TryOn {
 	/**
 	 * Redirect to Try-On page after a new account is created from the try-on prompt.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $redirect The redirect URL.
 	 *
@@ -234,7 +234,7 @@ class TryOn {
 	/**
 	 * The return URL for this request, read once.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return string Same-site URL, or an empty string.
 	 */
@@ -252,7 +252,7 @@ class TryOn {
 	 * A login that did not start from Try on has no return URL, and reads
 	 * nothing. The URL must carry a valid nonce and stay on this site.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return string Same-site URL, or an empty string when missing or invalid.
 	 */

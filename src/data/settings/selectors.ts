@@ -26,7 +26,7 @@ export function getSetting(
  * Shape: `{ status: 'not_connected' | 'connected' | 'error' | 'unverified',
  * reason, message, checkedAt, needsCheck }`.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param state Store state.
  */
@@ -37,7 +37,7 @@ export function getGeminiConnection( state: any ) {
 /**
  * Gemini key request in flight: '' | 'connect' | 'disconnect' | 'verify'.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param state Store state.
  */
@@ -48,7 +48,7 @@ export function getGeminiRequest( state: any ) {
 /**
  * Why the last background re-test of the saved key failed, or null.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param state Store state.
  */
@@ -59,7 +59,7 @@ export function getGeminiVerifyError( state: any ) {
 /**
  * Whether the saved key was already re-tested during this page load.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param state Store state.
  */

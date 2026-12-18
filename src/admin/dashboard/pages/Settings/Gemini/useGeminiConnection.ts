@@ -6,7 +6,7 @@ import { STORE_NAME } from '@tryaura/settings';
 /**
  * What the status capsule shows.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export type GeminiConnectionDisplay =
 	| 'connected'
@@ -17,7 +17,7 @@ export type GeminiConnectionDisplay =
  * Whether the Gemini settings are locked by the
  * `tryaura_is_gemini_settings_readonly` filter.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export function isGeminiSettingsReadonly(): boolean {
 	const value = ( window as any )?.tryAura?.isGeminiSettingsReadonly;
@@ -30,7 +30,7 @@ export function isGeminiSettingsReadonly(): boolean {
  * saved key when the server says it needs one (no result yet for this key, or
  * an old result). Google is never called on a plain page load otherwise.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 export default function useGeminiConnection() {
 	const { connection, request, verifyAttempted, verifyError, fetching } =

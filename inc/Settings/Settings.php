@@ -19,14 +19,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * saving one screen (e.g. the Gemini key) from resetting another (e.g. Bulk
  * Try-On).
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 class Settings {
 
 	/**
 	 * Option name that stores the plugin settings.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @var string
 	 */
@@ -38,7 +38,7 @@ class Settings {
 	 * Keys not listed here are kept and sanitized as text, so a section or key
 	 * added by another feature is never dropped on save.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @var array<string, array<string, string>>
 	 */
@@ -56,7 +56,7 @@ class Settings {
 	/**
 	 * Get the stored settings.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return array
 	 */
@@ -69,7 +69,7 @@ class Settings {
 	/**
 	 * Get the saved Gemini API key.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return string
 	 */
@@ -86,7 +86,7 @@ class Settings {
 	 *
 	 * Same filter the admin app reads to lock the Gemini screen.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return bool
 	 */
@@ -101,7 +101,7 @@ class Settings {
 	 * Known keys are cast to their type (booleans stay booleans), unknown keys
 	 * are kept and sanitized as text.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param mixed $value Raw settings.
 	 *
@@ -147,7 +147,7 @@ class Settings {
 	 * Sections are merged key by key: keys present in `$changes` replace the
 	 * stored ones, every other section and key is left as it is.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param array $current Stored settings.
 	 * @param array $changes Sanitized partial settings.
@@ -169,7 +169,7 @@ class Settings {
 	/**
 	 * Sanitize a partial settings array, merge it into the stored settings and save.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param array $changes Raw partial settings, e.g. `array( 'woocommerce' => array( 'bulkTryOnEenabled' => true ) )`.
 	 *

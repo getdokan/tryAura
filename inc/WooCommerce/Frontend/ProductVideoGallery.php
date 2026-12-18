@@ -94,7 +94,7 @@ class ProductVideoGallery {
 	/**
 	 * Whether a product has at least one TryAura gallery video.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int $product_id Product ID.
 	 *
@@ -134,7 +134,7 @@ class ProductVideoGallery {
 		/**
 		 * Filters whether the product video gallery script and style load on this product page.
 		 *
-		 * @since PLUGIN_SINCE
+		 * @since 2.2.0
 		 *
 		 * @param bool $should_enqueue Whether the product has a TryAura video.
 		 * @param int  $product_id     Product ID.

@@ -5,7 +5,7 @@ Requires at least: 6.6
 Tested up to: 7.0
 WC tested up to: 10.7.0
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -339,6 +339,16 @@ This may have bugs and lack of many features. If you want to contribute on this 
 
 == Changelog ==
 
+= v2.2.0 ( Dec 22, 2026 ) =
+- **new:** The Gemini API key is now tested before it is saved, and Settings shows a persistent connection status with clear messages for a wrong key, billing not enabled or used-up quota.
+- **new:** Logged-out shoppers who click Try it on now see a prompt to log in or create an account, instead of being sent to the My Account page.
+- **update:** Reworked the try-on window with clearer wording, JPG/PNG photo checks up to 10 MB, automatic resizing of large photos, a Cancel button while the preview is being created, keyboard and screen reader support, and a mobile layout that keeps the header and footer in view.
+- **update:** The storefront Try it on button is now a lighter outline button with a camera icon, and the try-on and product video scripts load only on products that use them.
+- **fix:** "Enable for All Products" now also turns Try on for products added later, and products you switched off by hand stay off.
+- **fix:** Saving the Gemini API key no longer resets other settings, such as the store-wide Try on switch.
+- **fix:** Recent Activity now shows product names as typed, without codes such as `&#8211;`.
+- **fix:** A PHP warning is no longer logged on every normal login.
+
 = v2.1.0 ( Oct 07, 2026 ) =
 - **new:** Added a Live Try-On card to Settings, introducing real-time camera try-on available with TryAura Pro.
 - **update:** Added dashboard and Recent Activity extension points so add-ons can contribute their own activity types, tabs and stats filters.
@@ -381,6 +391,9 @@ This may have bugs and lack of many features. If you want to contribute on this 
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.2.0 =
+Adds Gemini key validation with a connection status, a reworked try-on window and a guest prompt, and makes "Enable for All Products" cover new products. Update is recommended for all users.
 
 = 2.1.0 =
 Adds the groundwork for Live Try-On, real-time camera try-on available with TryAura Pro. Update is recommended for all users.

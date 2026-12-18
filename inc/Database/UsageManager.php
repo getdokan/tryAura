@@ -151,7 +151,7 @@ class UsageManager {
 		 * the stats, chart and activity queries. The clause must not contain
 		 * placeholders.
 		 *
-		 * @since PLUGIN_SINCE
+		 * @since 2.2.0
 		 *
 		 * @param string $where   Base WHERE clause.
 		 * @param string $context Query context: `stats`, `chart` or `activities`.
@@ -338,7 +338,7 @@ class UsageManager {
 			 * handle a type that is not a `type` column value. The fragment must
 			 * not contain placeholders.
 			 *
-			 * @since PLUGIN_SINCE
+			 * @since 2.2.0
 			 *
 			 * @param string $type_where WHERE fragment. Default empty.
 			 * @param string $type       Requested activity type.

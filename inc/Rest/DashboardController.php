@@ -179,7 +179,7 @@ class DashboardController {
 							/**
 							 * Filters the activity types accepted by the activities route.
 							 *
-							 * @since PLUGIN_SINCE
+							 * @since 2.2.0
 							 *
 							 * @param string[] $types Accepted activity types. Empty means all.
 							 */

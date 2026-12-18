@@ -22,14 +22,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * billing or quota errors. Those reasons are still mapped for when Google does
  * return them.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  */
 class GeminiKeyValidator {
 
 	/**
 	 * Models endpoint used as the probe.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @var string
 	 */
@@ -38,56 +38,56 @@ class GeminiKeyValidator {
 	/**
 	 * The key is empty.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_EMPTY_KEY = 'empty_key';
 
 	/**
 	 * Google rejected the key (wrong, expired, leaked or deleted).
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_INVALID_KEY = 'invalid_key';
 
 	/**
 	 * The key's project needs billing (or account verification).
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_BILLING_REQUIRED = 'billing_required';
 
 	/**
 	 * The key has used up its quota or hit a rate limit.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_QUOTA_EXCEEDED = 'quota_exceeded';
 
 	/**
 	 * The key is valid but not allowed to call the Gemini API.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_PERMISSION_DENIED = 'permission_denied';
 
 	/**
 	 * The server could not reach Google.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_NETWORK_ERROR = 'network_error';
 
 	/**
 	 * Google answered with a server error.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_SERVICE_UNAVAILABLE = 'service_unavailable';
 
 	/**
 	 * Any other error.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 */
 	const REASON_UNKNOWN = 'unknown';
 
@@ -95,7 +95,7 @@ class GeminiKeyValidator {
 	 * Reasons that describe the key itself. Anything else (network, quota,
 	 * Google outages) may pass on a later try with the same key.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @var string[]
 	 */
@@ -109,7 +109,7 @@ class GeminiKeyValidator {
 	/**
 	 * Test a key against the Gemini API.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $api_key The key to test.
 	 *
@@ -169,7 +169,7 @@ class GeminiKeyValidator {
 	 * string `code` (e.g. `failed_precondition`) instead. The detail `reason`
 	 * is checked first, then the status, then the HTTP code.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param int   $http_status HTTP status.
 	 * @param array $error       The `error` object of the response body.
@@ -244,7 +244,7 @@ class GeminiKeyValidator {
 	/**
 	 * Whether a reason describes the key itself (as opposed to a passing problem).
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $reason One of the REASON_* constants.
 	 *
@@ -257,7 +257,7 @@ class GeminiKeyValidator {
 	/**
 	 * Translated message for a reason, shown under the key field.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $reason      One of the REASON_* constants.
 	 * @param int    $http_status HTTP status, used in the fallback message.
@@ -299,7 +299,7 @@ class GeminiKeyValidator {
 	/**
 	 * Build a failed result.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param string $reason      One of the REASON_* constants.
 	 * @param int    $http_status HTTP status, 0 when no request was made.

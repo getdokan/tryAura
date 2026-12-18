@@ -26,7 +26,7 @@ const TONES = {
 /**
  * Gemini connection status capsule.
  *
- * @since PLUGIN_SINCE
+ * @since 2.2.0
  *
  * @param props
  * @param props.display   What to show.

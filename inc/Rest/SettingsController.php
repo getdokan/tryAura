@@ -228,7 +228,7 @@ class SettingsController {
 	 * Only `google.*` is written. A key that fails the test is not saved, and the
 	 * error explains why (wrong key, billing, quota, ...).
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param WP_REST_Request $request Request object.
 	 *
@@ -273,7 +273,7 @@ class SettingsController {
 	 * Only `google.apiKey` is cleared; the model choices and every other
 	 * setting stay.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */
@@ -296,7 +296,7 @@ class SettingsController {
 	 * change any setting, so it is allowed in read-only mode. A passing problem
 	 * (network, quota, Google down) is returned as an error and not stored.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return WP_REST_Response|WP_Error
 	 */
@@ -325,7 +325,7 @@ class SettingsController {
 	/**
 	 * Settings response shared by every settings route.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return WP_REST_Response
 	 */
@@ -345,7 +345,7 @@ class SettingsController {
 	 * bodies with their own page, which would hide the message. `data.reason`
 	 * says what went wrong.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param array $result Result of GeminiKeyValidator::validate().
 	 *
@@ -367,7 +367,7 @@ class SettingsController {
 	/**
 	 * Error returned when the Gemini settings are read-only.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @return WP_Error
 	 */
@@ -388,7 +388,7 @@ class SettingsController {
 	 * in the background.
 	 *
 	 * @since 1.0.0
-	 * @since PLUGIN_SINCE Saves the switch, keeps products switched by hand, covers products of
+	 * @since 2.2.0 Saves the switch, keeps products switched by hand, covers products of
 	 *                     every status, and runs in batches that queue each other.
 	 *
 	 * @param WP_REST_Request $request Request object.
@@ -427,7 +427,7 @@ class SettingsController {
 	/**
 	 * Result message for the store-wide Try on switch.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.2.0
 	 *
 	 * @param bool $enabled Whether the switch was turned on.
 	 * @param bool $done    Whether every product was already updated.

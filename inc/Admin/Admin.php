@@ -188,7 +188,7 @@ class Admin {
 	 * (sanitized) instead of being dropped.
 	 *
 	 * @since 1.0.0
-	 * @since PLUGIN_SINCE Delegates to Settings::sanitize() and keeps unknown keys.
+	 * @since 2.2.0 Delegates to Settings::sanitize() and keeps unknown keys.
 	 *
 	 * @param mixed $value The unsanitized setting value.
 	 *

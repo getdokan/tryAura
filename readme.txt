@@ -5,7 +5,7 @@ Requires at least: 6.6
 Tested up to: 7.0
 WC tested up to: 10.7.0
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,11 +17,31 @@ Get **AI product photography**, **product video generation**, and a customer-fac
 
 **[TryAura](https://storepulse.co/tryaura/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo)** turns basic product photos into studio-quality **AI product photography**, realistic **AI product images**, engaging product videos, and immersive **WooCommerce virtual try-on** experiences. Improve **product visualization**, help shoppers visualize products before purchasing, and create unlimited AI-generated product visuals using your own Google Gemini API key.
 
-It is built for **WooCommerce store owners** who want to improve product presentation, create clearer visual experiences, and help customers make informed purchase decisions.
+It is built for **WooCommerce store owners** who want to improve product presentation, create clearer visual experiences, and help customers make informed purchase decisions without jumping between multiple AI tools.
 
 TryAura is built and maintained by [weDevs](https://wedevs.com/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo), a WordPress-focused software company with 13 years in the ecosystem, trusted by over 1 million users across its product portfolio. It is part of the [StorePulse](https://storepulse.co/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo) family of eCommerce solutions.
 
 [youtube https://www.youtube.com/watch?v=G1JB-r8eZ7g]
+
+== 🔥 What Is New in TryAura 2.0 ==
+
+TryAura 2.0 is the most substantial creative workflow update we have shipped. It gives WooCommerce merchants more control over product accuracy, scene, image quality, apparel presentation, image editing, and video motion without leaving WordPress.
+
+The result is a faster path from a basic product photo to a polished product photo & video that is accurate, consistent, and ready for product pages, campaigns, social media, and ads. 
+
+=== 🎊 New: Creative Controls in TryAura Lite ===
+
+* **More accurate AI product images.** Add reference images from different angles to keep product shape, colour, details, text, and logos more consistent for clearer visuals.
+* **Faster scene creation.** Pick studio white, lifestyle, marble, wood table, outdoor, and other ready-made settings. Generated images now follow your Background Preference and Output Style.
+* **Image resolution control.** Generate at 1K, 2K, or 4K with automatic compatible model selection.
+* **Better apparel presentation and image SEO.** Create On model apparel images and receive descriptive AI alt text with every generated image.
+* **A smoother admin workflow.** Cancel a running generation and reach support, documentation, FAQ, changelog, and feature requests from the new Admin Top Bar.
+
+=== 🎊 New : Advanced Image and Video Workflows ===
+
+* **Start from a look.** Use six curated eCommerce presets or save your own presets to your account for reuse across browsers and devices.
+* **Edit instead of regenerating.** Remove text or objects, recolour, clean up imperfections, swap backgrounds, or enter a custom instruction. Ghost mannequin output presents apparel without a visible model.
+* **Direct every product video.** Choose from 14 camera motions, set first and last frames, add reference images, select 4, 6, or 8 seconds, choose up to 4K on supported models, and refine the clip with a negative prompt.
 
 Find step-by-step setup guides and tutorials in the [product documentation](https://storepulse.co/tryaura/docs/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo) to get the most out of every feature.
 
@@ -33,10 +53,14 @@ If you have additional questions or need assistance, please [contact our team](h
 * **Try on accessories** like glasses, watches, and jewelry, without new photoshoots
 * **Show product in hand**, with models holding cosmetics, gadgets, bottles, or accessories
 * **Change the model** to match different styles, demographics, or brand aesthetics
-* **Change the background** to clean, lifestyle, or studio-style scenes
+* **Stage the background** with ready-made studio white, lifestyle, marble, wood table, outdoor, and other product scenes
+* **Keep product details accurate** by adding reference images from more angles
+* **Create apparel visuals** with On model output or Ghost mannequin
+* **Edit existing product images** by removing text or objects, recolouring products, cleaning up blemishes, and swapping backgrounds
 * **Create product videos** that turn static images into short, engaging clips
+* **Control product video motion** with 14 camera motions, first and last frames, reference images, duration, resolution, and negative prompts
 * **Generate blog featured images** for content that matches your store
-* **Build any visually driven WooCommerce store**: fashion, apparel, beauty, jewelry, accessories, lifestyle
+* **Build any visually driven WooCommerce store** for fashion, apparel, beauty, jewelry, accessories, and lifestyle products
 * **Virtual mirrors** that let customers try the product on themselves
 
 == The Problem TryAura Solves ==
@@ -47,7 +71,7 @@ Professional photoshoots help, but they are expensive, slow to repeat, and hard 
 
 **[TryAura](https://storepulse.co/tryaura/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo)** helps you close that gap. It improves your existing product images, generates new visuals and videos, and adds a virtual mirror to the product page, so shoppers see the product clearly and decide with confidence before they add to cart.
 
-Everything happens inside WooCommerce, with no exports, no separate dashboards, and no third-party apps to manage.
+Everything happens inside WooCommerce, with no exports, no separate dashboards, and no third-party apps to manage. Save hundreds of hours when working with a large catalogue, and create on-brand visuals without expensive workarounds.
 
 == Create Stunning Product Visuals with Cutting Edge AI Infrastructure ==
 With TryAura, you can upgrade your whole product catalogue with fresh photos, videos, and virtual try-on experiences without expensive photoshoots. Here are some of the **[features](https://storepulse.co/tryaura/features/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo)** of TryAura.
@@ -88,15 +112,31 @@ There are no TryAura credits, no per-image fees, and no expiring packs, so you s
 
 Built-in presets are designed specifically for eCommerce product presentation, so you get consistent, realistic visuals without manual design work.
 
-* **Backgrounds**: Studio, Custom, Natural, and Plain
-* **Output styles**: Photo Realistic, Studio Mockup, and Model Shoot
-* **Custom prompt box** to describe exactly the AI image you want (Starter plan and above)
-* **Image aspect ratios**: square, landscape, and portrait output (Pro)
-* **Background and scene control** to improve or replace backgrounds while preserving the original product
+* **Ready-made scenes.** Choose studio white, lifestyle, flat lay, marble, wood table, outdoor, and more
+* **Background preferences.** Choose Studio, Custom, Natural, or Plain
+* **Output styles.** Choose Photo Realistic, Studio Mockup, or Model Shoot
+* **Reference images.** Attach extra product shots to improve shape, colour, and detail accuracy
+* **Image negative prompt.** TryAura Pro lets you describe anything you want excluded from the generated image
+* **Image resolution.** Generate 1K, 2K, or 4K output with automatic compatible model selection
+* **Aspect ratio control.** Generate square (1:1) images, and choose 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, or 21:9 with TryAura Pro
+* **Custom prompt box.** Describe the exact AI product image you want on the Starter plan and above
+* **Start from a look.** TryAura Pro includes six curated looks and lets you save reusable custom looks to your account
 
-We are working on bringing other presets, advanced controls and features to enhance TryAura within your store.
+Generated images now follow your selected Background Preference and Output Style, so the final result reflects the creative direction you chose.
 
 Apply the same preset across products to keep a uniform, professional look throughout your store, or switch to lifestyle scenes for marketing and campaign visuals.
+
+=== Edit Product Images Without Starting Over ===
+
+TryAura Pro adds a dedicated Edit tab for fast product image retouching inside WooCommerce. Remove unwanted text, recolour a product, remove an object, clean up the image, swap the background, or write a custom instruction for another edit.
+
+The Cleanup action removes wrinkles, dust, lint, and blemishes while protecting product shape, colour, text, and logos. This helps you correct a strong image without losing the details that make the product recognizable.
+
+=== Create Apparel Images That Match the Selling Context ===
+
+Use On model output to show clothing naturally worn by a person. TryAura Pro also includes Ghost mannequin output, which presents the garment in its natural worn shape without a visible body.
+
+These apparel modes help fashion and clothing stores create clearer product gallery images without arranging a separate model shoot for every item.
 
 === Fits Natively In Your Workflow ===
 
@@ -147,22 +187,29 @@ TryAura works best for stores where product appearance matters most for the sale
 
 == 🎯 TryAura Pro Features ==
 
-Upgrade to a [Pro plan](https://storepulse.co/tryaura/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo) to unlock advanced creative control and product video generation.
+Upgrade to a [Pro plan](https://storepulse.co/tryaura/pricing/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo) to unlock advanced image editing, reusable creative looks, Ghost mannequin apparel output, and deeper product video control.
 
-* **Product video generation**: turn existing product visuals into short product videos
-* **Custom prompt field**: describe exactly the visual you want for full control over results
-* **Image aspect ratio control**: output square, landscape, or portrait images for every placement
-* **Camera motion controls**: add cinematic movement to generated product videos
-* **Video aspect ratios**: produce 16:9 and 9:16 videos for product pages, social, and ads
-* **Video duration control**: set how long each generated product video runs
-* **Video thumbnail generation**: create or customize thumbnails to lift play rates
-* **Multi-site licensing**: use TryAura across multiple WooCommerce sites on Professional and Agency plans
+* **Reusable eCommerce looks.** Start with one of six curated looks or save your own setup to your account for reuse across browsers and devices
+* **Product image editing and protected cleanup.** Remove text or objects, recolour, swap backgrounds, or clear wrinkles, dust, lint, and blemishes while protecting shape, colour, text, and logos
+* **Ghost mannequin apparel output.** Show garments in their natural worn shape without a visible model
+* **Product video generation.** Turn existing product visuals into short product videos
+* **Motion and frame direction.** Choose from 14 camera motions and set the first and last frames
+* **Video product accuracy.** Add reference images and an editable negative prompt
+* **Video duration and resolution.** Create 4, 6, or 8 second clips at 720p or 1080p, with 4K on supported models
+* **Custom prompt field.** Describe the exact visual you want for full control over results
+* **Image negative prompt.** Describe anything you want kept out of the generated image
+* **Image and video aspect ratios.** Prepare visuals for product pages, social media, and ads
+* **Video thumbnail generation.** Create or customize thumbnails to improve first impressions
+* **Multi-site licensing.** Use TryAura across multiple WooCommerce sites on Professional and Agency plans
 
 == Why Store Owners Choose TryAura ==
 
 * **No credit system.** Bring your own Gemini key and pay Google directly at API rates, with no per-image fees and no expiring packs.
 * **Everything inside WooCommerce.** No exports, no separate dashboards, and no third-party apps to manage.
-* **Accuracy you can trust.** Models are tuned for eCommerce, so results look realistic instead of over-polished or fake.
+* **Accuracy you can trust.** Reference images help preserve product shape, colour, details, text, and logos across generated visuals.
+* **Control from input to output.** Choose scenes, negative prompts, aspect ratio, resolution, apparel presentation, and advanced video motion.
+* **Edit instead of restarting.** TryAura Pro lets you retouch strong product images and clean up common imperfections without rebuilding the whole visual.
+* **Accessible product images.** Automatic AI alt text gives every generated image a useful description for accessibility and image SEO.
 * **One plugin, three jobs.** AI product images, product videos, and virtual try-on live in a single tool.
 * **Privacy by design.** Camera use is optional and customer try-on photos are not stored in your backend.
 * **Built to scale.** Roll out visuals and try-on across catalogs of any size, one product at a time or all at once.
@@ -206,10 +253,14 @@ Please refer to [Google AI Studio](https://aistudio.google.com/), [Google Terms 
 
 Customer try-on photos are used only to generate the requested preview and are not stored in your website backend.
 
+
 == Frequently Asked Questions ==
 
 = What is TryAura and how does it work with WooCommerce? =
 [TryAura](https://storepulse.co/tryaura/?utm_source=wordpress.org&utm_medium=readme&utm_campaign=tryaura-repo) is a WooCommerce plugin that helps you upgrade product images, create short videos, and enable virtual try-on directly inside your store. You select a product, generate visuals, and publish them to your product pages. 
+
+= What is new in TryAura 2.0? =
+TryAura 2.0 adds reference images, ready-made scene staging, 1K, 2K, and 4K image output, automatic AI alt text, On model apparel output, clearer generation controls, and a new admin top bar. TryAura Pro adds reusable looks, product image editing, protected cleanup, Ghost mannequin output, image negative prompts, extra image aspect ratios beyond square, 14 camera motions, first and last frames, video reference images, video duration and resolution controls, and editable video negative prompts.
 
 = How does virtual try-on help with conversions and returns? =
 A virtual try-on, or virtual mirror, helps shoppers see how a product looks before buying. Clearer product visualization reduces hesitation and supports more confident decisions, which helps with engagement and fewer surprises after purchase.
@@ -288,6 +339,29 @@ This may have bugs and lack of many features. If you want to contribute on this 
 
 == Changelog ==
 
+= v2.1.0 ( Oct 07, 2026 ) =
+- **new:** Added a Live Try-On card to Settings, introducing real-time camera try-on available with TryAura Pro.
+- **update:** Added dashboard and Recent Activity extension points so add-ons can contribute their own activity types, tabs and stats filters.
+- **update:** Recent Activity tabs can now require WooCommerce, matching the existing Try Ons tab.
+
+= v2.0.0 ( Jul 29, 2026 ) =
+- **new:** Added an Edit tab for targeted image edits — Remove text, Recolor, Remove object, Clean up and Swap background — with an optional instruction field to refine the change. Only the area you describe is edited; the rest of the shot is left untouched.
+- **new:** Added an Apparel Output control with On model and Ghost mannequin presentations, so a garment can be shown worn or holding its 3D shape with no visible model.
+- **new:** Added Reference angles — attach extra photos of the same product so the AI keeps details it cannot see in the main image.
+- **new:** Added an image Resolution control with 1K, 2K and 4K output.
+- **new:** Expanded background and scene staging with Lifestyle, Marble surface, Wood table, Outdoor and Room/interior options alongside the existing Plain, Studio and Natural.
+- **new:** Added AI-generated alt text for every image, editable before saving and written to the attachment's alt text for SEO and accessibility.
+- **new:** Added a negative prompt field to steer the AI away from unwanted elements, available with TryAura Pro.
+- **update:** Renamed "Image Size" to "Aspect Ratio" and limited the choices to the ratios Gemini officially supports (1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9). Square (1:1) is included; the other ratios are available with TryAura Pro.
+- **update:** Your typed instruction now leads the image prompt instead of being placed behind a fixed try-on template, so custom directions carry more weight.
+- **update:** Shortened the enhancer tabs to Image, Video and Edit.
+- **update:** The saved image model is now validated against the available model list, and a decommissioned preview model is no longer used as a fallback.
+- **fix:** Virtual try-on no longer fails when Gemini returns the image in a different position in its response.
+- **fix:** Thumbnail generation no longer hangs or breaks on cross-origin product images; it now times out cleanly instead.
+- **fix:** Close and X now cancel an in-progress generation instead of being disabled until it finishes.
+- **fix:** Selecting 2K on an older image model no longer renders silently at 1K.
+- **fix:** Generation is no longer blocked in the block editor when a cleanup or apparel option is chosen without typing an instruction.
+
 = v1.0.4 ( Jun 15, 2026 ) =
 -----------------------------------
 - **new:** Added new Gemini image models — Nano Banana 2 (gemini-3.1-flash-image) and Nano Banana Pro (gemini-3-pro-image) — to the image model selector.
@@ -307,6 +381,12 @@ This may have bugs and lack of many features. If you want to contribute on this 
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.1.0 =
+Adds the groundwork for Live Try-On, real-time camera try-on available with TryAura Pro. Update is recommended for all users.
+
+= 2.0.0 =
+Major update: a new Edit tab for targeted image edits, on-model and ghost-mannequin apparel output, reference angles, 1K/2K/4K resolution, expanded scene staging and AI alt text, plus fixes for try-on and thumbnail generation. Update is recommended for all users.
 
 = 1.0.2 =
 Stability and compatibility improvements for the latest WooCommerce. Update is recommended for all users.

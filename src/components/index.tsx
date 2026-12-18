@@ -27,13 +27,22 @@ export type { ButtonProps } from './Button';
 export type { CheckboxProps } from './Checkbox';
 export type { GroupButtonProps } from './GroupButton';
 
+// Every bundle that includes this module carries its own copy of
+// react-hot-toast, and a Toaster only renders toasts from its own copy.
+// Mount one Toaster per copy, not one per page: otherwise a second bundle
+// on the same page (the storefront try-on next to the shared components
+// script that Pro's Live Try-On loads) never shows its toasts.
 domReady( () => {
-	const container = document.getElementById( 'aura-toaster' );
-
-	if ( ! container ) {
-		const div = document.createElement( 'div' );
+	const div = document.createElement( 'div' );
+	div.className = 'aura-toaster';
+	if ( ! document.getElementById( 'aura-toaster' ) ) {
 		div.id = 'aura-toaster';
-		document.body.appendChild( div );
-		createRoot( div ).render( <Toaster position="bottom-right" containerClassName="tryaura-toast-root" /> );
 	}
+	document.body.appendChild( div );
+	createRoot( div ).render(
+		<Toaster
+			position="bottom-right"
+			containerClassName="tryaura-toast-root"
+		/>
+	);
 } );

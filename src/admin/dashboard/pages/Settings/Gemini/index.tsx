@@ -1,11 +1,10 @@
 import geminiLogo from '../assets/geminiLogo.svg';
-import { Button } from '../../../../../components';
-import { useNavigate } from 'react-router-dom';
 import { __ } from '@wordpress/i18n';
-import { useSelect } from '@wordpress/data';
-// @ts-ignore
-import { STORE_NAME } from '@tryaura/settings';
 import SettingItemCard from '../components/SettingItemCard';
+import ConnectionBadge from './ConnectionBadge';
+import useGeminiConnection, {
+	isGeminiSettingsReadonly,
+} from './useGeminiConnection';
 
 declare global {
 	interface Window {
@@ -20,30 +19,19 @@ declare global {
 }
 
 function Index() {
-	const { settings, fetching } = useSelect( ( select ) => {
-		return {
-			settings: select( STORE_NAME ).getSettings(),
-			fetching: select( STORE_NAME ).isFetchingSettings(),
-		};
-	}, [] );
-
-	const data = window.tryAura!;
-	const apiKey = settings[ data.optionKey ]?.google?.apiKey;
+	// Stored status; re-tests the saved key in the background when needed.
+	const { display, fetching } = useGeminiConnection();
 
 	return (
 		<SettingItemCard
 			icon={ <img src={ geminiLogo } alt="gemini logo" /> }
 			title={ __( 'Gemini API', 'tryaura' ) }
 			badge={
-				apiKey ? (
-					<p className="bg-green-100 text-green-700 rounded m-0 py-1 px-3">
-						{ __( 'Connected', 'tryaura' ) }
-					</p>
-				) : (
-					<p className="bg-red-100 text-red-700 rounded m-0 py-1 px-3">
-						{ __( 'Disconnected', 'tryaura' ) }
-					</p>
-				)
+				<ConnectionBadge
+					display={ display }
+					tone="soft"
+					className="rounded py-1 px-3 text-[14px] leading-[20px] font-normal"
+				/>
 			}
 			subTitle={ __(
 				'This key authenticates requests between your store and TryAura services.',
@@ -52,7 +40,7 @@ function Index() {
 			link={ '/settings/gemini' }
 			linkText={ __( 'Configure', 'tryaura' ) }
 			loading={ fetching }
-			disabledLink={ data.isGeminiSettingsReadonly === '1' || false }
+			disabledLink={ isGeminiSettingsReadonly() }
 		/>
 	);
 }

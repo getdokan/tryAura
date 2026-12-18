@@ -1,0 +1,86 @@
+// "Try it on" next to Add to cart.
+
+// The entry sits in the theme's add-to-cart row, outside any `.tryaura`
+// container, so it uses plain CSS rather than Tailwind utilities. The id keeps
+// these rules ahead of theme selectors such as
+// `.woocommerce div.product form.cart .button`.
+
+// --tryaura-accent is set inline from Add to cart's colour (see
+// TryOnEntry/index.ts). Without it the outline uses the surrounding text colour.
+
+#tryaura-tryon-entry {
+	display: inline-flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.375em;
+	box-sizing: border-box;
+	max-width: 100%;
+	margin: 0;
+	margin-inline-start: 8px;
+	vertical-align: top;
+
+	.tryaura-tryon-button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5em;
+		float: none;
+		margin: 0;
+		border: 2px solid var(--tryaura-accent, currentColor);
+		background: transparent;
+		box-shadow: none;
+		color: var(--tryaura-accent, currentColor);
+		text-shadow: none;
+		white-space: nowrap;
+		cursor: pointer;
+
+		&:hover,
+		&:focus,
+		&:active {
+			border-color: var(--tryaura-accent, currentColor);
+			background: transparent;
+			background: color-mix(in srgb, var(--tryaura-accent, currentColor) 10%, transparent);
+			color: var(--tryaura-accent, currentColor);
+		}
+
+		&:focus-visible {
+			outline: 2px solid var(--tryaura-accent, currentColor);
+			outline-offset: 2px;
+		}
+
+		&[disabled] {
+			cursor: progress;
+			opacity: 0.7;
+		}
+	}
+
+	.tryaura-tryon-button-icon {
+		flex: none;
+		width: 1.125em;
+		height: 1.125em;
+	}
+
+	.tryaura-tryon-entry-hint {
+		margin: 0;
+		padding: 0;
+		font-size: 0.8125em;
+		line-height: 1.4;
+		text-align: center;
+	}
+}
+
+// Phones: the entry takes its own row under Add to cart, so Add to cart keeps
+// its size and place.
+@media (max-width: 480px) {
+
+	#tryaura-tryon-entry {
+		display: flex;
+		flex: 1 0 100%;
+		width: 100%;
+		margin: 0.75em 0 0;
+
+		.tryaura-tryon-button {
+			width: 100%;
+		}
+	}
+}

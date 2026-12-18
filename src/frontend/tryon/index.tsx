@@ -1,11 +1,19 @@
 import { createRoot } from '@wordpress/element';
 import './style.scss';
 import TryOnModal from './TryOnModal';
+import GuestPrompt from './GuestPrompt';
+import {
+	WHITE,
+	createTryOnEntry,
+	getAccentColor,
+	keepEntryClean,
+} from './TryOnEntry';
 import { addAction, applyFilters, doAction } from '@wordpress/hooks';
 import { __ } from '@wordpress/i18n';
-import { select } from '@wordpress/data';
 import apiFetch from '@wordpress/api-fetch';
-import { toast } from '@tryaura/components';
+// The bundled barrel, not `@tryaura/components`: that global library also
+// carries the Gemini SDK, which the storefront must not load.
+import { toast } from '../../components';
 
 declare global {
 	interface Window {
@@ -18,68 +26,131 @@ declare global {
 			apiKey?: string;
 			productId?: number;
 			loginUrl?: string;
+			registerUrl?: string;
+			canRegister?: boolean | string;
+			isLoggedIn?: boolean | string;
+			hasPro?: boolean | string;
 			wcExists?: boolean;
 		};
 	}
 }
 
-async function getProductImageUrls(): Promise< string[] > {
-	if ( ! isUserLoggedIn() ) {
-		goToLogin();
+const AUTO_OPEN_PARAM = 'tryOnAutoOpen';
+const GUEST_PROMPT_ROOT_ID = 'tryaura-guest-prompt-root';
+
+let addToCartButton: HTMLElement | null = null;
+
+// wp_localize_script() sends booleans as '1' and ''.
+const isOn = ( value: unknown ): boolean =>
+	true === value || '1' === value || 'true' === value || 1 === value;
+
+// Login state comes from the page, so guests make no /wp/v2/users/me request.
+const isUserLoggedIn = (): boolean =>
+	isOn( window?.tryAura?.isLoggedIn ) ||
+	document.body.classList.contains( 'logged-in' );
+
+/**
+ * Link to the login or account page that brings the shopper back to this
+ * product with the try-on window open.
+ *
+ * @param baseUrl Login or account page URL.
+ */
+const getReturnLink = ( baseUrl?: string ): string => {
+	const returnTo = new URL( window.location.href );
+	returnTo.searchParams.set( AUTO_OPEN_PARAM, 'true' );
+	returnTo.hash = '';
+
+	const url = new URL( baseUrl || '/wp-login.php', window.location.href );
+	url.searchParams.set( 'tryaura_redirect_to', returnTo.toString() );
+	url.searchParams.set(
+		'_tryaura_nonce',
+		window?.tryAura?.redirectNonce ?? ''
+	);
+
+	return url.toString();
+};
+
+function openGuestPrompt( trigger: HTMLElement | null ) {
+	if ( document.getElementById( GUEST_PROMPT_ROOT_ID ) ) {
 		return;
 	}
-	// disable tryaura-tryon-button button
-	const button = window?.document?.getElementById( 'tryaura-tryon-button' );
 
-	button?.setAttribute( 'disabled', '' );
-	try {
-		// Pass the apiFetch promise directly to toast.promise
-		const product: Record< number, string > = await toast.promise(
-			apiFetch( {
-				path: `/tryaura/v1/product/${ window?.tryAura?.productId }/images`,
-			} ),
-			{
-				loading: __( 'Loading try-on images..', 'tryaura' ),
-				success: __( 'Images loaded!', 'tryaura' ),
-				error: __( 'No product images found to try on.', 'tryaura' ),
-			}
-		);
+	const container = document.createElement( 'div' );
+	container.id = GUEST_PROMPT_ROOT_ID;
+	document.body.appendChild( container );
 
-		button?.removeAttribute( 'disabled' );
-
-		if ( product && Object.values( product ).length ) {
-			return Object.values( product );
+	const root: any = ( createRoot as any )( container );
+	let closed = false;
+	const handleClose = () => {
+		if ( closed ) {
+			return;
 		}
+		closed = true;
+		try {
+			root.unmount?.();
+		} catch {}
+		container.remove();
+		trigger?.focus();
+	};
+
+	const settings = window?.tryAura ?? {};
+	const registerUrl = isOn( settings.canRegister )
+		? getReturnLink( settings.registerUrl || settings.loginUrl )
+		: '';
+
+	root.render(
+		<GuestPrompt
+			loginUrl={ getReturnLink( settings.loginUrl ) }
+			registerUrl={ registerUrl }
+			accentColor={
+				addToCartButton ? getAccentColor( addToCartButton, WHITE ) : ''
+			}
+			onClose={ handleClose }
+		/>
+	);
+}
+
+async function getProductImageUrls(
+	button: HTMLElement | null
+): Promise< string[] > {
+	button?.setAttribute( 'disabled', '' );
+	const toastId = toast.loading( __( 'Loading try-on images..', 'tryaura' ) );
+
+	try {
+		const product: Record< number, string > = await apiFetch( {
+			path: `/tryaura/v1/product/${ window?.tryAura?.productId }/images`,
+		} );
+		const images = product ? Object.values( product ) : [];
+
+		if ( images.length ) {
+			toast.success( __( 'Images loaded!', 'tryaura' ), { id: toastId } );
+		} else {
+			toast.error(
+				__( 'No product images found to try on.', 'tryaura' ),
+				{ id: toastId }
+			);
+		}
+		return images;
+	} catch ( e: any ) {
+		// The page said logged in but the session is gone, e.g. a cached page.
+		if ( 401 === e?.data?.status ) {
+			toast.dismiss( toastId );
+			openGuestPrompt( button );
+			return [];
+		}
+		toast.error( __( 'No product images found to try on.', 'tryaura' ), {
+			id: toastId,
+		} );
 		return [];
-	} catch ( e ) {
+	} finally {
 		button?.removeAttribute( 'disabled' );
-		return [];
 	}
 }
 
-const isUserLoggedIn = (): boolean => {
-	const logedIn = select( 'core' ).getCurrentUser();
-	const domLogedin = document.body.classList.contains( 'logged-in' );
-
-	return logedIn && domLogedin;
-};
-
-const goToLogin = () => {
-	const loginUrl = ( window.location.href =
-		window?.tryAura?.loginUrl ?? '/wp-login.php' );
-
-	const currentUrl = new URL( window.location.href );
-
-	// add your custom param
-	currentUrl.searchParams.set( 'tryOnAutoOpen', 'true' );
-	const nonce = window?.tryAura?.redirectNonce ?? '';
-	// Redirect to My Account with the current product URL as a parameter
-	window.location.href = `${ loginUrl }?tryaura_redirect_to=${ encodeURIComponent(
-		currentUrl.toString()
-	) }&_tryaura_nonce=${ nonce }`;
-};
-
-function openTryOnModal( productImages: string[] ) {
+function openTryOnModal(
+	productImages: string[],
+	trigger: HTMLElement | null
+) {
 	const containerId = applyFilters(
 		'tryaura.tryon.container_id',
 		'tryaura-tryon-modal-root'
@@ -97,18 +168,26 @@ function openTryOnModal( productImages: string[] ) {
 			root.unmount?.();
 		} catch {}
 		container?.remove();
+		trigger?.focus();
 	};
 	root.render(
 		<TryOnModal productImages={ productImages } onClose={ handleClose } />
 	);
 }
 
-const handleTryOnBtnClick = async () => {
-	const images = await getProductImageUrls();
+const handleTryOnBtnClick = async ( event: MouseEvent ) => {
+	const button = event.currentTarget as HTMLElement;
+
+	if ( ! isUserLoggedIn() ) {
+		openGuestPrompt( button );
+		return;
+	}
+
+	const images = await getProductImageUrls( button );
 	if ( ! images.length ) {
 		return;
 	}
-	openTryOnModal( images );
+	openTryOnModal( images, button );
 };
 
 function injectButton() {
@@ -116,7 +195,9 @@ function injectButton() {
 		'tryaura.tryon.button_id',
 		'tryaura-tryon-button'
 	);
-	if ( document.getElementById( btnId ) ) {
+	const existing = document.getElementById( btnId );
+	if ( existing ) {
+		keepEntryClean( existing );
 		return;
 	}
 	const addToCart: HTMLElement | null = document.querySelector(
@@ -128,16 +209,9 @@ function injectButton() {
 	if ( ! addToCart ) {
 		return;
 	}
-	const btn = document.createElement( 'button' );
-	btn.id = btnId;
-	btn.type = 'button';
-	btn.textContent = __( 'Try on', 'tryaura' );
-	btn.className =
-		addToCart.className.replace( 'single_add_to_cart_button', '' ).trim() ||
-		'button';
-	btn.style.marginLeft = '8px';
-	addToCart.insertAdjacentElement( 'afterend', btn );
+	addToCartButton = addToCart;
 
+	const btn = createTryOnEntry( addToCart, btnId );
 	btn.addEventListener( 'click', handleTryOnBtnClick );
 
 	doAction( 'tryaura.tryon.button_added', btn, addToCart );
@@ -146,17 +220,27 @@ function injectButton() {
 addAction(
 	'tryaura.tryon.button_added',
 	'tryaura-tryon-button-added',
-	async () => {
-		// check if in the url there is a tryOnAutoOpen param, if so, open the modal
+	async ( btn: HTMLElement ) => {
+		// Back from login or a new account: open the try-on window.
 		const currentUrl = new URL( window.location.href );
-		const tryOnAutoOpen = currentUrl.searchParams.get( 'tryOnAutoOpen' );
-		if ( tryOnAutoOpen ) {
-			const productImages = await getProductImageUrls();
-			if ( productImages.length ) {
-				openTryOnModal( productImages );
-				currentUrl.searchParams.delete( 'tryOnAutoOpen' );
-				window.history.replaceState( null, '', currentUrl.toString() );
-			}
+		if ( ! currentUrl.searchParams.get( AUTO_OPEN_PARAM ) ) {
+			return;
+		}
+		currentUrl.searchParams.delete( AUTO_OPEN_PARAM );
+		window.history.replaceState(
+			window.history.state,
+			'',
+			currentUrl.toString()
+		);
+
+		// A guest only gets here from a shared link; wait for their click.
+		if ( ! isUserLoggedIn() ) {
+			return;
+		}
+
+		const productImages = await getProductImageUrls( btn );
+		if ( productImages.length ) {
+			openTryOnModal( productImages, btn );
 		}
 	}
 );

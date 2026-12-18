@@ -44,7 +44,7 @@ class Admin {
 	/**
 	 * Add the "Settings" action link on the All Plugins screen.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.0.0
 	 *
 	 * @param array $links Existing plugin action links.
 	 *
@@ -66,7 +66,7 @@ class Admin {
 	/**
 	 * Whether the current admin screen is the TryAura page.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.0.0
 	 *
 	 * @return bool
 	 */
@@ -84,7 +84,7 @@ class Admin {
 	 * any notice fires collects them all inside a hidden container, so the
 	 * Top Bar can sit at the very top of the page.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.0.0
 	 *
 	 * @return void
 	 */
@@ -100,7 +100,7 @@ class Admin {
 	/**
 	 * Close the hidden notice wrapper opened in inject_before_notices().
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.0.0
 	 *
 	 * @return void
 	 */
@@ -182,34 +182,20 @@ class Admin {
 	/**
 	 * Sanitize the plugin settings before saving.
 	 *
+	 * Runs on every `update_option( 'tryaura_settings' )` made during an admin
+	 * request. Uses the same rules as the settings REST route, so both write
+	 * paths agree: known keys are typed, unknown sections and keys are kept
+	 * (sanitized) instead of being dropped.
+	 *
 	 * @since 1.0.0
+	 * @since PLUGIN_SINCE Delegates to Settings::sanitize() and keeps unknown keys.
 	 *
 	 * @param mixed $value The unsanitized setting value.
 	 *
 	 * @return array Sanitized settings array.
 	 */
 	public function sanitize_settings( $value ): array {
-		if ( ! is_array( $value ) ) {
-			return array();
-		}
-
-		$sanitized = array();
-
-		if ( isset( $value['google'] ) && is_array( $value['google'] ) ) {
-			$sanitized['google'] = array(
-				'apiKey'     => isset( $value['google']['apiKey'] ) ? sanitize_text_field( $value['google']['apiKey'] ) : '',
-				'imageModel' => isset( $value['google']['imageModel'] ) ? sanitize_text_field( $value['google']['imageModel'] ) : '',
-				'videoModel' => isset( $value['google']['videoModel'] ) ? sanitize_text_field( $value['google']['videoModel'] ) : '',
-			);
-		}
-
-		if ( isset( $value['woocommerce'] ) && is_array( $value['woocommerce'] ) ) {
-			$sanitized['woocommerce'] = array(
-				'bulkTryOnEenabled' => isset( $value['woocommerce']['bulkTryOnEenabled'] ) ? rest_sanitize_boolean( $value['woocommerce']['bulkTryOnEenabled'] ) : false,
-			);
-		}
-
-		return $sanitized;
+		return \Dokan\TryAura\Settings\Settings::sanitize( $value );
 	}
 
 	/**
@@ -276,7 +262,7 @@ class Admin {
 	/**
 	 * Read a plugin version from its main file header.
 	 *
-	 * @since PLUGIN_SINCE
+	 * @since 2.0.0
 	 *
 	 * @param string $plugin_file Absolute path to the plugin main file.
 	 *

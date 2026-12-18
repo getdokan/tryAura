@@ -4,6 +4,7 @@ import apiFetch from '@wordpress/api-fetch';
 import { addQueryArgs } from '@wordpress/url';
 import { Image, Video, Eye } from 'lucide-react';
 import { applyFilters } from '@wordpress/hooks';
+import { decodeEntities } from '@wordpress/html-entities';
 
 function RecentActivity( {
 	className = '',
@@ -22,8 +23,10 @@ function RecentActivity( {
 	const [ activities, setActivities ] = useState( [] );
 	const [ loading, setLoading ]       = useState( true );
 
+	// Tabs that need WooCommerce (Try Ons, or add-on tabs that set
+	// `requiresWooCommerce`) wait until WooCommerce is confirmed.
 	const filteredTabs = tabs.filter( ( tab ) => {
-		if ( tab.id === 'tryon' ) {
+		if ( tab.id === 'tryon' || tab.requiresWooCommerce ) {
 			return wcExists;
 		}
 		return true;
@@ -44,7 +47,22 @@ function RecentActivity( {
 			.catch( () => setLoading( false ) );
 	}, [ activeTab ] );
 
+	// Add-ons can render their own rows (for example Live try-on sessions).
+	// Return null from the filter to keep the default display.
+	const getCustomDisplay = (
+		activity: any
+	): { icon: JSX.Element; iconBg: string; text: string } | null =>
+		applyFilters(
+			'tryaura.recent.activity.item_display',
+			null,
+			activity
+		) as { icon: JSX.Element; iconBg: string; text: string } | null;
+
 	const getIcon = ( activity: any ) => {
+		const custom = getCustomDisplay( activity );
+		if ( custom ) {
+			return custom.icon;
+		}
 		if ( activity.generated_from === 'tryon' ) {
 			return <Eye size={ 20 } className="text-[#0ea5e9]" />;
 		}
@@ -55,6 +73,10 @@ function RecentActivity( {
 	};
 
 	const getIconBg = ( activity: any ) => {
+		const custom = getCustomDisplay( activity );
+		if ( custom ) {
+			return custom.iconBg;
+		}
 		if ( activity.generated_from === 'tryon' ) {
 			return 'bg-[#0ea5e91a]';
 		}
@@ -65,8 +87,15 @@ function RecentActivity( {
 	};
 
 	const getActivityText = ( activity: any ) => {
+		const custom = getCustomDisplay( activity );
+		if ( custom ) {
+			return custom.text;
+		}
+		// Decode to plain text only. It is rendered as a React text node,
+		// which escapes it, so a name with HTML tags shows the tags as text.
+		// Never pass it to RawHTML or dangerouslySetInnerHTML.
 		const objectName = activity.object_name
-			? ` '${ activity.object_name }'`
+			? ` '${ decodeEntities( String( activity.object_name ) ) }'`
 			: '';
 		if ( activity.generated_from === 'tryon' ) {
 			return __( 'Customer virtually tried on', 'tryaura' ) + objectName;

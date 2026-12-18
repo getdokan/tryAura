@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react';
 import geminiLogo from '../assets/geminiLogo.svg';
 import ApiKeyInput from '../components/ApiKeyInput';
 import { ModernSelect, Button } from '../../../../../components';
@@ -11,6 +10,10 @@ import { Slot } from '@wordpress/components';
 // @ts-ignore
 import { STORE_NAME } from '@tryaura/settings';
 import SettingDetailsContainer from '../components/SettingDetailsContainer';
+import ConnectionBadge from './ConnectionBadge';
+import useGeminiConnection, {
+	isGeminiSettingsReadonly,
+} from './useGeminiConnection';
 
 const InitialLoader = () => {
 	return (
@@ -31,6 +34,12 @@ const InitialLoader = () => {
 	);
 };
 
+type FieldError = {
+	message: string;
+	// The tested key was a new one and was not saved.
+	notSaved?: boolean;
+};
+
 const GeminiSettings = () => {
 	const {
 		videoModels,
@@ -38,7 +47,6 @@ const GeminiSettings = () => {
 		defaultImageModel,
 		defaultVideoModel,
 		settings,
-		fetching,
 		saving,
 	} = useSelect( ( select ) => {
 		const models =
@@ -68,74 +76,167 @@ const GeminiSettings = () => {
 			defaultVideoModel:
 				select( 'tryaura/ai-models' ).getDefaultVideoModel(),
 			settings: select( STORE_NAME ).getSettings(),
-			fetching: select( STORE_NAME ).isFetchingSettings(),
 			saving: select( STORE_NAME ).isSavingSettings(),
 		};
 	}, [] );
 
-	const { updateSettings } = useDispatch( STORE_NAME );
+	const { updateSettings, connectGemini, disconnectGemini } =
+		useDispatch( STORE_NAME );
+	// `fetching` stays true until the settings have loaded, so nothing can be
+	// saved from an empty store.
+	const { connection, display, request, verifyError, fetching } =
+		useGeminiConnection();
 
 	const navigate = useNavigate();
 	const data = window.tryAura!;
-	const [ apiKey, setApiKey ] = useState< string >( '' );
+	const readonly = isGeminiSettingsReadonly();
 
+	// What is saved on the server.
+	const savedGoogle = settings?.[ data.optionKey ]?.google || {};
+	const savedKey: string = savedGoogle.apiKey || '';
+	const savedImageModel: string = savedGoogle.imageModel || defaultImageModel;
+	const savedVideoModel: string = savedGoogle.videoModel || defaultVideoModel;
+
+	// What is on screen.
+	const [ apiKey, setApiKey ] = useState< string >( '' );
 	const [ selectedImageModel, setSelectedImageModel ] =
 		useState< string >( '' );
 	const [ selectedVideoModel, setSelectedVideoModel ] =
 		useState< string >( '' );
+	const [ fieldError, setFieldError ] = useState< FieldError | null >( null );
 
-	// On mount or when settings change, update local state
+	// On mount or when the saved values change, update local state.
 	useEffect( () => {
-		const current = settings[ data.optionKey ];
-		if ( current && typeof current === 'object' && current.google ) {
-			setApiKey( current.google.apiKey || '' );
-			setSelectedImageModel(
-				current.google.imageModel || defaultImageModel
-			);
-			setSelectedVideoModel(
-				current.google.videoModel || defaultVideoModel
-			);
-		} else {
-			setSelectedImageModel( defaultImageModel );
-			setSelectedVideoModel( defaultVideoModel );
-		}
-	}, [ settings, data.optionKey, defaultImageModel, defaultVideoModel ] );
+		setApiKey( savedKey );
+		setSelectedImageModel( savedImageModel );
+		setSelectedVideoModel( savedVideoModel );
+	}, [ savedKey, savedImageModel, savedVideoModel ] );
 
-	const onSave = async () => {
-		if ( ! apiKey ) {
-			toast.error( __( 'API key is required', 'tryaura' ) );
+	const trimmedKey = apiKey.trim();
+	const keyChanged = trimmedKey !== savedKey;
+	const modelsChanged =
+		selectedImageModel !== savedImageModel ||
+		selectedVideoModel !== savedVideoModel;
+	const isConnected = !! savedKey && connection?.status === 'connected';
+	const busy = !! request || saving;
+
+	/*
+	 * One main action, from the state on screen:
+	 * - no key saved, or a different key typed: Connect (tests it first);
+	 * - saved key unchanged, models changed: Save (models only);
+	 * - saved key not connected: Connect (tests the saved key again);
+	 * - connected, nothing changed: Disconnect.
+	 */
+	let mainAction: 'connect' | 'save' | 'disconnect' = 'disconnect';
+	if ( ! savedKey || keyChanged ) {
+		mainAction = 'connect';
+	} else if ( modelsChanged ) {
+		mainAction = 'save';
+	} else if ( ! isConnected ) {
+		mainAction = 'connect';
+	}
+	// A saved key can always be removed.
+	const showSecondaryDisconnect = !! savedKey && mainAction !== 'disconnect';
+
+	// Message under the field: the last action's error first, then what is
+	// known about the saved key (only while the field still shows it).
+	let message = '';
+	if ( fieldError ) {
+		message = fieldError.notSaved
+			? `${ fieldError.message } ${ __(
+					'The key was not saved.',
+					'tryaura'
+			  ) }`
+			: fieldError.message;
+	} else if ( savedKey && ! keyChanged && ! isConnected ) {
+		if ( connection?.status === 'error' && connection?.message ) {
+			message = connection.message;
+		} else if ( verifyError?.message && request !== 'verify' ) {
+			message = verifyError.message;
+		}
+	}
+
+	const syncWindow = ( response: Record< string, any > ) => {
+		const google = response?.[ data.optionKey ]?.google;
+		if ( google ) {
+			window.tryAura.apiKey = google.apiKey || '';
+			window.tryAura.imageModel = google.imageModel || '';
+			window.tryAura.videoModel = google.videoModel || '';
+		}
+	};
+
+	const fallbackError = __( 'Something went wrong. Try again.', 'tryaura' );
+
+	const onKeyChange = ( value: string ) => {
+		setApiKey( value );
+		setFieldError( null );
+	};
+
+	const onConnect = async () => {
+		if ( ! trimmedKey ) {
+			setFieldError( {
+				message: __( 'Paste your Gemini key first.', 'tryaura' ),
+			} );
 			return;
 		}
+
+		setFieldError( null );
+
+		const res = await connectGemini( {
+			apiKey: trimmedKey,
+			imageModel: selectedImageModel,
+			videoModel: selectedVideoModel,
+		} );
+
+		if ( res.success ) {
+			syncWindow( res.settings );
+			toast.success(
+				__( 'Gemini API settings saved successfully!', 'tryaura' )
+			);
+			return;
+		}
+
+		setFieldError( {
+			message: res.error.message || fallbackError,
+			notSaved: trimmedKey !== savedKey,
+		} );
+	};
+
+	const onDisconnect = async () => {
+		setFieldError( null );
+
+		const res = await disconnectGemini();
+
+		if ( res.success ) {
+			syncWindow( res.settings );
+			toast.success( __( 'Gemini disconnected.', 'tryaura' ) );
+			return;
+		}
+
+		setFieldError( { message: res.error.message || fallbackError } );
+	};
+
+	const onSaveModels = async () => {
 		try {
-			const newSettings = {
-				...settings,
+			// Send only the model choices; the server keeps everything else.
+			const res = await updateSettings( {
 				[ data.optionKey ]: {
-					...settings[ data.optionKey ],
 					google: {
-						apiKey,
 						imageModel: selectedImageModel,
 						videoModel: selectedVideoModel,
 					},
 				},
-			};
+			} );
 
-			const res = await updateSettings( newSettings );
-
-			const newValue = ( res as Record< string, any > )[ data.optionKey ];
-			if ( newValue && newValue.google ) {
-				window.tryAura.apiKey = newValue.google.apiKey;
-				window.tryAura.imageModel = newValue.google.imageModel;
-				window.tryAura.videoModel = newValue.google.videoModel;
-
-				toast.success(
-					__( 'Gemini API settings saved successfully!', 'tryaura' )
-				);
-			}
+			syncWindow( res );
+			toast.success(
+				__( 'Gemini API settings saved successfully!', 'tryaura' )
+			);
 		} catch ( e: unknown ) {
 			const msg =
 				e && typeof e === 'object' && 'message' in e
 					? String( ( e as any ).message )
-					: __( 'Something went wrong', 'tryaura' );
+					: fallbackError;
 
 			toast.error( msg );
 		}
@@ -146,14 +247,42 @@ const GeminiSettings = () => {
 			footer={
 				! fetching && (
 					<>
-						<Button
-							className="py-3 px-7"
-							onClick={ onSave }
-							disabled={ saving }
-							loading={ saving }
-						>
-							{ __( 'Connect', 'tryaura' ) }
-						</Button>
+						{ mainAction === 'connect' && (
+							<Button
+								className="py-3 px-7"
+								onClick={ onConnect }
+								disabled={ readonly || busy }
+								loading={ request === 'connect' }
+							>
+								{ __( 'Connect', 'tryaura' ) }
+							</Button>
+						) }
+						{ mainAction === 'save' && (
+							<Button
+								className="py-3 px-7"
+								onClick={ onSaveModels }
+								disabled={ readonly || busy }
+								loading={ saving }
+							>
+								{ __( 'Save', 'tryaura' ) }
+							</Button>
+						) }
+						{ ( mainAction === 'disconnect' ||
+							showSecondaryDisconnect ) && (
+							<Button
+								className="py-3 px-7"
+								variant={
+									mainAction === 'disconnect'
+										? 'solid'
+										: 'outline'
+								}
+								onClick={ onDisconnect }
+								disabled={ readonly || busy }
+								loading={ request === 'disconnect' }
+							>
+								{ __( 'Disconnect', 'tryaura' ) }
+							</Button>
+						) }
 						<Button
 							className="py-3 px-7"
 							variant="outline"
@@ -176,8 +305,11 @@ const GeminiSettings = () => {
 							<img src={ geminiLogo } alt="Gemini Logo" />
 						</div>
 						<div>
-							<div className="font-semibold text-[20px] leading-[28px] tracking-normal align-middle mb-[8px]">
-								{ __( 'Gemini Integration', 'tryaura' ) }
+							<div className="flex flex-wrap items-center gap-x-[12px] gap-y-[4px] mb-[8px]">
+								<div className="font-semibold text-[20px] leading-[28px] tracking-normal align-middle">
+									{ __( 'Gemini Integration', 'tryaura' ) }
+								</div>
+								<ConnectionBadge display={ display } />
 							</div>
 							<div className="text-[14px] font-[400] leading-[18.67px] text-[rgba(99,99,99,1)]">
 								{ __(
@@ -194,24 +326,38 @@ const GeminiSettings = () => {
 									{ __( 'API key ?', 'tryaura' ) }
 								</a>
 							</div>
+							{ readonly && (
+								<div className="text-[14px] font-[400] leading-[18.67px] text-[rgba(99,99,99,1)] mt-[8px]">
+									{ __(
+										'These settings are read-only on this site.',
+										'tryaura'
+									) }
+								</div>
+							) }
 						</div>
 					</div>
 					<div className="flex flex-col gap-[24px]">
 						<ApiKeyInput
 							apiKey={ apiKey }
-							setApiKey={ setApiKey }
+							setApiKey={ onKeyChange }
+							error={ message }
+							readOnly={ readonly }
 						/>
 						{ apiKey && (
 							<>
 								<div>
 									<ModernSelect
 										value={ selectedImageModel }
-										label={ __( 'Select Image Model', 'tryaura' ) }
+										label={ __(
+											'Select Image Model',
+											'tryaura'
+										) }
 										onChange={ ( val ) => {
 											setSelectedImageModel( val );
 										} }
 										options={ imageModels }
 										variant="list"
+										disabled={ readonly }
 									/>
 								</div>
 								<Slot

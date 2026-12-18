@@ -72,12 +72,11 @@ const TryOnControlSettings = () => {
 
 	const onSave = async () => {
 		try {
+			// Send only the section this screen owns; the server merges it
+			// into the stored settings and leaves every other section alone.
 			const newSettings = {
-				...settings,
 				[ data.optionKey ]: {
-					...settings[ data.optionKey ],
 					woocommerce: {
-						...settings[ data.optionKey ]?.woocommerce,
 						bulkTryOnEenabled: checked,
 					},
 				},

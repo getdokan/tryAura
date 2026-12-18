@@ -1,6 +1,6 @@
 import { Button, Toggle } from '../../../../../../components';
 import { toast } from '@tryaura/components';
-import { RawHTML, useEffect, useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 import { useNavigate } from 'react-router-dom';
 import { useSelect, useDispatch } from '@wordpress/data';
@@ -33,6 +33,7 @@ const InitialLoader = () => {
 
 const TryOnControlSettings = () => {
 	const [ confirmOpen, setConfirmOpen ] = useState( false );
+	const [ applying, setApplying ] = useState( false );
 	const { settings, fetching, saving } = useSelect( ( select ) => {
 		return {
 			settings: select( STORE_NAME ).getSettings(),
@@ -71,6 +72,7 @@ const TryOnControlSettings = () => {
 	};
 
 	const onSave = async () => {
+		setApplying( true );
 		try {
 			// Send only the section this screen owns; the server merges it
 			// into the stored settings and leaves every other section alone.
@@ -93,6 +95,8 @@ const TryOnControlSettings = () => {
 					: __( 'Something went wrong', 'tryaura' );
 
 			toast.error( msg );
+		} finally {
+			setApplying( false );
 		}
 	};
 
@@ -127,16 +131,26 @@ const TryOnControlSettings = () => {
 						<div className="flex flex-col">
 							<div className="flex flex-col gap-5 px-8">
 								<h2 className="p-0 m-0">
-									{ __(
-										'Are you sure you want to Enable Bulk Try-On?',
-										'tryaura'
-									) }
+									{ checked
+										? __(
+												'Enable Try on for all products?',
+												'tryaura'
+										  )
+										: __(
+												'Disable Try on for all products?',
+												'tryaura'
+										  ) }
 								</h2>
 								<span>
-									{ __(
-										'This setting will apply try-on functionality to all products.',
-										'tryaura'
-									) }
+									{ checked
+										? __(
+												'Every product gets Try on, including products you add later. Products where you switched it off yourself stay off.',
+												'tryaura'
+										  )
+										: __(
+												'Try on is switched off for products that got it from this setting, and new products will not get it. Products where you switched it on yourself keep it.',
+												'tryaura'
+										  ) }
 								</span>
 							</div>
 							<div className="flex justify-end gap-3 p-[20px_32px] mt-3">
@@ -150,8 +164,8 @@ const TryOnControlSettings = () => {
 								<Button
 									className="py-3 px-7"
 									onClick={ onSave }
-									disabled={ saving }
-									loading={ saving }
+									disabled={ saving || applying }
+									loading={ saving || applying }
 								>
 									{ checked
 										? __( 'Yes, Enable', 'tryaura' )
@@ -220,7 +234,7 @@ const TryOnControlSettings = () => {
 									</span>
 									<span className="text-[rgba(130,130,130,1)] font-normal text-[12px]">
 										{ __(
-											'This setting will apply try-on functionality to all products.',
+											'Every product gets Try on, including products you add later. To switch it off for one product, use the Try-on column in Products.',
 											'tryaura'
 										) }
 									</span>
